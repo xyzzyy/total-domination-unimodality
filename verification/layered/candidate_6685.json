@@ -1,0 +1,11 @@
+{
+  "n": 6685,
+  "width": 5,
+  "length": 7,
+  "roots_a": 3,
+  "types": [
+    {"directions": [[1, 0], [1, 1], [0, 0], [0, 2]], "stars": [2, 2, 2, 2, 2], "roots": 2},
+    {"directions": [[1, 1], [0, 0], [0, 2]], "stars": [2, 2, 2, 2], "roots": 5},
+    {"directions": [[1, 0], [0, 0], [0, 2]], "stars": [2, 2, 2, 2], "roots": 1}
+  ]
+}

@@ -1,0 +1,18 @@
+n=2 1 graphs checked (0 by degree bound, 1 by full coefficient count), 0.00 CPU s
+n=3 2 graphs checked (0 by degree bound, 2 by full coefficient count), 0.00 CPU s
+n=4 7 graphs checked (0 by degree bound, 7 by full coefficient count), 0.00 CPU s
+n=5 23 graphs checked (0 by degree bound, 23 by full coefficient count), 0.00 CPU s
+n=6 122 graphs checked (0 by degree bound, 122 by full coefficient count), 0.00 CPU s
+n=7 888 graphs checked (0 by degree bound, 888 by full coefficient count), 0.00 CPU s
+n=8 11302 graphs checked (0 by degree bound, 11302 by full coefficient count), 0.01 CPU s
+n=9 262322 graphs checked (0 by degree bound, 262322 by full coefficient count), 0.10 CPU s
+n=10 11730500 graphs checked (0 by degree bound, 11730500 by full coefficient count), 4.66 CPU s
+n=11 shard=0/8 117981225 graphs checked (113742863 by degree bound, 4238362 by full coefficient count), 35.06 CPU s
+n=11 shard=1/8 126751774 graphs checked (120532330 by degree bound, 6219444 by full coefficient count), 38.16 CPU s
+n=11 shard=2/8 126714091 graphs checked (119692425 by degree bound, 7021666 by full coefficient count), 38.14 CPU s
+n=11 shard=3/8 120257612 graphs checked (114260879 by degree bound, 5996733 by full coefficient count), 35.43 CPU s
+n=11 shard=4/8 118244303 graphs checked (113494015 by degree bound, 4750288 by full coefficient count), 35.26 CPU s
+n=11 shard=5/8 132697552 graphs checked (127292925 by degree bound, 5404627 by full coefficient count), 39.45 CPU s
+n=11 shard=6/8 141421047 graphs checked (135701575 by degree bound, 5719472 by full coefficient count), 41.95 CPU s
+n=11 shard=7/8 122925092 graphs checked (117952019 by degree bound, 4973073 by full coefficient count), 36.53 CPU s
+n=12 junction enumeration 43428740 graphs checked (0 by degree bound, 43428740 by full coefficient count), 19.32 CPU s

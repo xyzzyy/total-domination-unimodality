@@ -324,7 +324,7 @@ theorem countP_mul_le_sumList {α : Type} (L : List α) (p : α → Bool) (c : N
     cases hp : p a
     · simp only [Bool.false_eq_true, ↓reduceIte, Nat.add_zero]; omega
     · simp only [↓reduceIte]
-      have := h a (List.mem_cons_self a t) hp
+      have := h a List.mem_cons_self hp
       rw [Nat.add_mul, Nat.one_mul]; omega
 
 theorem wsum_boolVecs (α β : Nat) : ∀ (n : Nat),

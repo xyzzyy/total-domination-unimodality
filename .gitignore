@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+verification/small/.build/
+verification/layered/reproduced/
