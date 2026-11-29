@@ -11,7 +11,9 @@
     "total domination polynomial",
     "unimodality",
     "Alikhani-Jafari conjecture",
+    "central mode",
     "Lean 4",
+    "Mathlib",
     "graph theory",
     "combinatorics"
   ],
@@ -22,5 +24,6 @@
       "scheme": "doi",
       "resource_type": "publication-preprint"
     }
-  ]
+  ],
+  "license": "MIT"
 }

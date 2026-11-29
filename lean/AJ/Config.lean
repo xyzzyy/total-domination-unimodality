@@ -52,7 +52,7 @@ theorem nodup_flatMap_of {α β : Type} (f : α → List β) : ∀ (L : List α)
   | a :: L, h1, h2 => by
     rw [List.flatMap_cons]
     rw [List.pairwise_cons] at h2
-    apply nodup_append_of (h1 a (List.mem_cons_self _ _))
+    apply nodup_append_of (h1 a List.mem_cons_self)
       (nodup_flatMap_of f L (fun b hb => h1 b (List.mem_cons_of_mem _ hb)) h2.2)
     intro x hx y hy
     rw [List.mem_flatMap] at hy

@@ -7,7 +7,7 @@ import Mathlib.Data.Fintype.Powerset
 
 open scoped BigOperators
 
-namespace AlikhaniJafariMathlib
+namespace TotalDomination
 
 /-- The number of size-`k` subsets that contain a neighbor of every vertex. -/
 noncomputable def totalDomCoeff {V : Type*} [Fintype V] (G : SimpleGraph V) (k : ℕ) : ℕ := by
@@ -90,7 +90,7 @@ theorem totalDomCoeff_ofCore {n : ℕ} (G : AlikhaniJafariDisproof.SimpleGraph n
     ext f
     simp [AlikhaniJafariDisproof.mem_allBoolVecs]
   have nodup : ((AlikhaniJafariDisproof.allBoolVecs n).filter p).Nodup :=
-    (AlikhaniJafariDisproof.allBoolVecs_nodup n).sublist (List.filter_sublist _)
+    (AlikhaniJafariDisproof.allBoolVecs_nodup n).sublist List.filter_sublist
   change totalDomCoeff (ofCore G) k = (AlikhaniJafariDisproof.allBoolVecs n).countP p
   rw [List.countP_eq_length_filter, ← List.toFinset_card_of_nodup nodup,
     List.toFinset_filter, allVecs]
@@ -134,7 +134,7 @@ private theorem not_unimodal_of_valley {f : ℕ → ℕ} {i j k : ℕ}
   · exact (not_le_of_gt hjk') (hanti hmj (hmj.trans hjk.le) hjk.le)
 
 /-- A finite connected bipartite graph with no isolated vertices refutes the conjecture. -/
-theorem alikhani_jafari_conjecture_false :
+theorem exists_nonunimodal_totalDomPoly :
     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
       G.Connected ∧ G.Colorable 2 ∧ (∀ v, ∃ u, G.Adj v u) ∧
         ¬ ∃ m : ℕ, MonotoneOn (totalDomPoly G).coeff (Set.Iic m) ∧
@@ -148,6 +148,6 @@ theorem alikhani_jafari_conjecture_false :
   · exact hnoIsolated
   · exact not_unimodal_of_valley hij hjk hji hjk'
 
-#print axioms alikhani_jafari_conjecture_false
+#print axioms exists_nonunimodal_totalDomPoly
 
-end AlikhaniJafariMathlib
+end TotalDomination

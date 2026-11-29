@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+<defs><style>
+  .title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1a1a2e; }
+  .axis-label { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #333; }
+  .tick { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9px; fill: #555; }
+  .annot { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.8px; font-weight: 600; }
+  .grid { stroke: #e5e7eb; stroke-width: 0.8; stroke-dasharray: 2,2; }
+  .axis { stroke: #374151; stroke-width: 1.1; fill: none; }
+</style></defs>
+<rect width="900" height="300" fill="#ffffff"/>
+<text x="185.0" y="24" text-anchor="middle" class="title">A. L₁: n = 6,580, Δ = 25</text>
+<line x1="64" y1="244.0" x2="306" y2="244.0" class="grid"/>
+<text x="59" y="247.0" text-anchor="end" class="tick">0.9978</text>
+<line x1="64" y1="194.5" x2="306" y2="194.5" class="grid"/>
+<text x="59" y="197.5" text-anchor="end" class="tick">0.9986</text>
+<line x1="64" y1="145.0" x2="306" y2="145.0" class="grid"/>
+<text x="59" y="148.0" text-anchor="end" class="tick">0.9994</text>
+<line x1="64" y1="95.5" x2="306" y2="95.5" class="grid"/>
+<text x="59" y="98.5" text-anchor="end" class="tick">1.0002</text>
+<line x1="64" y1="46.0" x2="306" y2="46.0" class="grid"/>
+<text x="59" y="49.0" text-anchor="end" class="tick">1.0010</text>
+<line x1="64" y1="107.9" x2="306" y2="107.9" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.7"/>
+<line x1="92.5" y1="46" x2="92.5" y2="244" class="grid"/>
+<text x="92.5" y="257" text-anchor="middle" class="tick">4,050</text>
+<line x1="163.6" y1="46" x2="163.6" y2="244" class="grid"/>
+<text x="163.6" y="257" text-anchor="middle" class="tick">4,060</text>
+<line x1="234.8" y1="46" x2="234.8" y2="244" class="grid"/>
+<text x="234.8" y="257" text-anchor="middle" class="tick">4,070</text>
+<line x1="306.0" y1="46" x2="306.0" y2="244" class="grid"/>
+<text x="306.0" y="257" text-anchor="middle" class="tick">4,080</text>
+<polygon points="64.00,244.00 64.00,223.62 71.12,182.38 78.24,149.58 85.35,124.27 92.47,105.49 99.59,92.33 106.71,83.91 113.82,79.40 120.94,78.03 128.06,79.06 135.18,81.81 142.29,85.69 149.41,90.15 156.53,94.72 163.65,99.00 170.76,102.66 177.88,105.46 185.00,107.23 192.12,107.89 199.24,107.44 206.35,105.94 213.47,103.55 220.59,100.52 227.71,97.16 234.82,93.87 241.94,91.11 249.06,89.42 256.18,89.43 263.29,91.79 270.41,97.26 277.53,106.62 284.65,120.72 291.76,140.45 298.88,166.75 306.00,200.58 306.00,244.00" fill="#2563eb" opacity="0.08"/>
+<polyline points="64.00,223.62 71.12,182.38 78.24,149.58 85.35,124.27 92.47,105.49 99.59,92.33 106.71,83.91 113.82,79.40 120.94,78.03 128.06,79.06 135.18,81.81 142.29,85.69 149.41,90.15 156.53,94.72 163.65,99.00 170.76,102.66 177.88,105.46 185.00,107.23 192.12,107.89 199.24,107.44 206.35,105.94 213.47,103.55 220.59,100.52 227.71,97.16 234.82,93.87 241.94,91.11 249.06,89.42 256.18,89.43 263.29,91.79 270.41,97.26 277.53,106.62 284.65,120.72 291.76,140.45 298.88,166.75 306.00,200.58" fill="none" stroke="#1d4ed8" stroke-width="2.0"/>
+<circle cx="120.94" cy="78.03" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="192.12" cy="107.89" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="249.06" cy="89.42" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<text x="120.9" y="70.0" text-anchor="middle" class="annot" fill="#047857">4,054</text>
+<text x="249.1" y="81.4" text-anchor="middle" class="annot" fill="#047857">4,072</text>
+<text x="192.1" y="121.9" text-anchor="middle" class="annot" fill="#b91c1c">4,064</text>
+<rect x="64" y="46" width="242" height="198" class="axis"/>
+<text x="185.0" y="276" text-anchor="middle" class="axis-label">Cardinality <tspan font-style="italic">k</tspan></text>
+<text x="475.0" y="24" text-anchor="middle" class="title">B. L₂: n = 6,685, Δ = 26</text>
+<line x1="354" y1="244.0" x2="596" y2="244.0" class="grid"/>
+<text x="349" y="247.0" text-anchor="end" class="tick">0.9971</text>
+<line x1="354" y1="194.5" x2="596" y2="194.5" class="grid"/>
+<text x="349" y="197.5" text-anchor="end" class="tick">0.9983</text>
+<line x1="354" y1="145.0" x2="596" y2="145.0" class="grid"/>
+<text x="349" y="148.0" text-anchor="end" class="tick">0.9996</text>
+<line x1="354" y1="95.5" x2="596" y2="95.5" class="grid"/>
+<text x="349" y="98.5" text-anchor="end" class="tick">1.0008</text>
+<line x1="354" y1="46.0" x2="596" y2="46.0" class="grid"/>
+<text x="349" y="49.0" text-anchor="end" class="tick">1.0020</text>
+<line x1="354" y1="127.9" x2="596" y2="127.9" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.7"/>
+<line x1="372.6" y1="46" x2="372.6" y2="244" class="grid"/>
+<text x="372.6" y="257" text-anchor="middle" class="tick">4,100</text>
+<line x1="434.7" y1="46" x2="434.7" y2="244" class="grid"/>
+<text x="434.7" y="257" text-anchor="middle" class="tick">4,110</text>
+<line x1="496.7" y1="46" x2="496.7" y2="244" class="grid"/>
+<text x="496.7" y="257" text-anchor="middle" class="tick">4,120</text>
+<line x1="558.8" y1="46" x2="558.8" y2="244" class="grid"/>
+<text x="558.8" y="257" text-anchor="middle" class="tick">4,130</text>
+<polygon points="354.00,244.00 354.00,223.62 360.21,192.48 366.41,167.37 372.62,147.65 378.82,132.68 385.03,121.85 391.23,114.57 397.44,110.26 403.64,108.37 409.85,108.40 416.05,109.86 422.26,112.30 428.46,115.31 434.67,118.52 440.87,121.61 447.08,124.31 453.28,126.37 459.49,127.62 465.69,127.93 471.90,127.20 478.10,125.42 484.31,122.60 490.51,118.81 496.72,114.19 502.92,108.90 509.13,103.16 515.33,97.26 521.54,91.52 527.74,86.29 533.95,82.00 540.15,79.08 546.36,78.03 552.56,79.37 558.77,83.65 564.97,91.47 571.18,103.42 577.38,120.15 583.59,142.29 589.79,170.52 596.00,205.52 596.00,244.00" fill="#2563eb" opacity="0.08"/>
+<polyline points="354.00,223.62 360.21,192.48 366.41,167.37 372.62,147.65 378.82,132.68 385.03,121.85 391.23,114.57 397.44,110.26 403.64,108.37 409.85,108.40 416.05,109.86 422.26,112.30 428.46,115.31 434.67,118.52 440.87,121.61 447.08,124.31 453.28,126.37 459.49,127.62 465.69,127.93 471.90,127.20 478.10,125.42 484.31,122.60 490.51,118.81 496.72,114.19 502.92,108.90 509.13,103.16 515.33,97.26 521.54,91.52 527.74,86.29 533.95,82.00 540.15,79.08 546.36,78.03 552.56,79.37 558.77,83.65 564.97,91.47 571.18,103.42 577.38,120.15 583.59,142.29 589.79,170.52 596.00,205.52" fill="none" stroke="#1d4ed8" stroke-width="2.0"/>
+<circle cx="403.64" cy="108.37" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="465.69" cy="127.93" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="546.36" cy="78.03" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<text x="403.6" y="100.4" text-anchor="middle" class="annot" fill="#047857">4,105</text>
+<text x="546.4" y="70.0" text-anchor="middle" class="annot" fill="#047857">4,128</text>
+<text x="465.7" y="141.9" text-anchor="middle" class="annot" fill="#b91c1c">4,115</text>
+<rect x="354" y="46" width="242" height="198" class="axis"/>
+<text x="475.0" y="276" text-anchor="middle" class="axis-label">Cardinality <tspan font-style="italic">k</tspan></text>
+<text x="765.0" y="24" text-anchor="middle" class="title">C. L₃: n = 6,790, Δ = 27</text>
+<line x1="644" y1="244.0" x2="886" y2="244.0" class="grid"/>
+<text x="639" y="247.0" text-anchor="end" class="tick">0.9952</text>
+<line x1="644" y1="194.5" x2="886" y2="194.5" class="grid"/>
+<text x="639" y="197.5" text-anchor="end" class="tick">1.0005</text>
+<line x1="644" y1="145.0" x2="886" y2="145.0" class="grid"/>
+<text x="639" y="148.0" text-anchor="end" class="tick">1.0059</text>
+<line x1="644" y1="95.5" x2="886" y2="95.5" class="grid"/>
+<text x="639" y="98.5" text-anchor="end" class="tick">1.0112</text>
+<line x1="644" y1="46.0" x2="886" y2="46.0" class="grid"/>
+<text x="639" y="49.0" text-anchor="end" class="tick">1.0165</text>
+<line x1="644" y1="199.4" x2="886" y2="199.4" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.7"/>
+<line x1="711.8" y1="46" x2="711.8" y2="244" class="grid"/>
+<text x="711.8" y="257" text-anchor="middle" class="tick">4,155</text>
+<line x1="784.4" y1="46" x2="784.4" y2="244" class="grid"/>
+<text x="784.4" y="257" text-anchor="middle" class="tick">4,170</text>
+<line x1="857.0" y1="46" x2="857.0" y2="244" class="grid"/>
+<text x="857.0" y="257" text-anchor="middle" class="tick">4,185</text>
+<polygon points="644.00,244.00 644.00,137.17 648.84,121.57 653.68,108.64 658.52,98.21 663.36,90.14 668.20,84.25 673.04,80.39 677.88,78.37 682.72,78.03 687.56,79.20 692.40,81.71 697.24,85.38 702.08,90.07 706.92,95.59 711.76,101.80 716.60,108.54 721.44,115.67 726.28,123.05 731.12,130.54 735.96,138.03 740.80,145.40 745.64,152.55 750.48,159.39 755.32,165.83 760.16,171.80 765.00,177.25 769.84,182.13 774.68,186.41 779.52,190.07 784.36,193.09 789.20,195.49 794.04,197.28 798.88,198.49 803.72,199.16 808.56,199.36 813.40,199.15 818.24,198.61 823.08,197.83 827.92,196.90 832.76,195.95 837.60,195.10 842.44,194.47 847.28,194.20 852.12,194.44 856.96,195.33 861.80,197.04 866.64,199.73 871.48,203.57 876.32,208.71 881.16,215.34 886.00,223.62 886.00,244.00" fill="#2563eb" opacity="0.08"/>
+<polyline points="644.00,137.17 648.84,121.57 653.68,108.64 658.52,98.21 663.36,90.14 668.20,84.25 673.04,80.39 677.88,78.37 682.72,78.03 687.56,79.20 692.40,81.71 697.24,85.38 702.08,90.07 706.92,95.59 711.76,101.80 716.60,108.54 721.44,115.67 726.28,123.05 731.12,130.54 735.96,138.03 740.80,145.40 745.64,152.55 750.48,159.39 755.32,165.83 760.16,171.80 765.00,177.25 769.84,182.13 774.68,186.41 779.52,190.07 784.36,193.09 789.20,195.49 794.04,197.28 798.88,198.49 803.72,199.16 808.56,199.36 813.40,199.15 818.24,198.61 823.08,197.83 827.92,196.90 832.76,195.95 837.60,195.10 842.44,194.47 847.28,194.20 852.12,194.44 856.96,195.33 861.80,197.04 866.64,199.73 871.48,203.57 876.32,208.71 881.16,215.34 886.00,223.62" fill="none" stroke="#1d4ed8" stroke-width="2.0"/>
+<circle cx="682.72" cy="78.03" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<circle cx="808.56" cy="199.36" r="3.6" fill="#dc2626" stroke="#fff" stroke-width="1"/>
+<circle cx="847.28" cy="194.20" r="3.4" fill="#059669" stroke="#fff" stroke-width="1"/>
+<text x="682.7" y="70.0" text-anchor="middle" class="annot" fill="#047857">4,149</text>
+<text x="847.3" y="186.2" text-anchor="middle" class="annot" fill="#047857">4,183</text>
+<text x="808.6" y="213.4" text-anchor="middle" class="annot" fill="#b91c1c">4,175</text>
+<rect x="644" y="46" width="242" height="198" class="axis"/>
+<text x="765.0" y="276" text-anchor="middle" class="axis-label">Cardinality <tspan font-style="italic">k</tspan></text>
+<text x="15" y="145.0" text-anchor="middle" transform="rotate(-90 15 145.0)" class="axis-label">Normalized count  <tspan font-style="italic">d</tspan><tspan dy="2.6" font-size="7.6px" font-style="italic">t</tspan><tspan dy="-2.6">(<tspan font-style="italic">L</tspan>, <tspan font-style="italic">k</tspan>) / </tspan><tspan font-style="italic">d</tspan><tspan dy="2.6" font-size="7.6px" font-style="italic">t</tspan><tspan dy="-2.6">(<tspan font-style="italic">L</tspan>, <tspan font-style="italic">j</tspan>)</tspan></text>
+</svg>

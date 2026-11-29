@@ -23,7 +23,7 @@ def finRange : (n : Nat) → List (Fin n)
 
 theorem mem_finRange : ∀ {n : Nat} (i : Fin n), i ∈ finRange n
   | 0, i => i.elim0
-  | n + 1, ⟨0, _⟩ => List.mem_cons_self _ _
+  | n + 1, ⟨0, _⟩ => List.mem_cons_self
   | n + 1, ⟨k + 1, hk⟩ => by
     apply List.mem_cons_of_mem
     exact List.mem_map.mpr ⟨⟨k, by omega⟩, mem_finRange _, rfl⟩
@@ -242,7 +242,7 @@ theorem nodup_length_le_of_inj {α β : Type} [DecidableEq β]
   | nil => simp
   | cons a t ih =>
     rw [List.nodup_cons] at h1
-    have hfa : f a ∈ L₂ := hmem a (List.mem_cons_self a t)
+    have hfa : f a ∈ L₂ := hmem a List.mem_cons_self
     have hlen : (L₂.erase (f a)).length + 1 = L₂.length := by
       have := List.length_erase_of_mem hfa
       have hpos : 0 < L₂.length := List.length_pos_of_mem hfa
@@ -251,7 +251,7 @@ theorem nodup_length_le_of_inj {α β : Type} [DecidableEq β]
       (fun x hx => by
         have hxL2 := hmem x (List.mem_cons_of_mem a hx)
         have hne : f x ≠ f a := fun heq => by
-          have := hinj x (List.mem_cons_of_mem a hx) a (List.mem_cons_self a t) heq
+          have := hinj x (List.mem_cons_of_mem a hx) a List.mem_cons_self heq
           exact h1.1 (this ▸ hx)
         exact (List.mem_erase_of_ne hne).mpr hxL2)
       (fun x hx y hy hxy =>
@@ -306,7 +306,7 @@ theorem countP_mono {α : Type} (L : List α) (p q : α → Bool)
   | cons a t ih =>
     simp only [List.countP_cons]
     have ih' := ih (fun x hx => h x (List.mem_cons_of_mem a hx))
-    have ha := h a (List.mem_cons_self a t)
+    have ha := h a List.mem_cons_self
     cases hp : p a <;> cases hq : q a <;> simp_all <;> omega
 
 theorem countP_congr_mem {α : Type} (L : List α) (p q : α → Bool)
@@ -332,7 +332,7 @@ theorem countP_le_add_of_imp {α : Type} (L : List α) (p q r : α → Bool)
   | cons a t ih =>
     simp only [List.countP_cons]
     have ih' := ih (fun x hx => h x (List.mem_cons_of_mem a hx))
-    have ha := h a (List.mem_cons_self a t)
+    have ha := h a List.mem_cons_self
     cases hp : p a <;> cases hq : q a <;> cases hr : r a <;> simp_all <;> omega
 
 /-- Finite sum of `f` over a list `L`. -/
@@ -379,7 +379,7 @@ theorem sumList_mono {α : Type} (L : List α) (f g : α → Nat)
   | nil => simp [sumList]
   | cons a t ih =>
     simp only [sumList_cons]
-    exact Nat.add_le_add (h a (List.mem_cons_self a t))
+    exact Nat.add_le_add (h a List.mem_cons_self)
       (ih (fun x hx => h x (List.mem_cons_of_mem a hx)))
 
 theorem sumList_congr {α : Type} (L : List α) (f g : α → Nat)
@@ -555,7 +555,7 @@ theorem sumRange_countP_eq {α : Type} (L : List α) (p : α → Bool) (wt : α 
     · simp only [Bool.false_and, Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
       rw [sumRange_const, Nat.mul_zero, Nat.zero_add]
     · simp only [Bool.true_and, ↓reduceIte]
-      have hwa : wt a ≤ M := hwt a (List.mem_cons_self a t) hp
+      have hwa : wt a ≤ M := hwt a List.mem_cons_self hp
       rw [sumRange_dirac (wt a) M hwa]
       omega
 
@@ -1359,7 +1359,7 @@ theorem nodup_flatMap_of {α β : Type} (f : α → List β) : ∀ (L : List α)
   | a :: L, h1, h2 => by
     rw [List.flatMap_cons]
     rw [List.pairwise_cons] at h2
-    apply nodup_append_of (h1 a (List.mem_cons_self _ _))
+    apply nodup_append_of (h1 a List.mem_cons_self)
       (nodup_flatMap_of f L (fun b hb => h1 b (List.mem_cons_of_mem _ hb)) h2.2)
     intro x hx y hy
     rw [List.mem_flatMap] at hy
@@ -2143,7 +2143,7 @@ theorem countP_mul_le_sumList {α : Type} (L : List α) (p : α → Bool) (c : N
     cases hp : p a
     · simp only [Bool.false_eq_true, ↓reduceIte, Nat.add_zero]; omega
     · simp only [↓reduceIte]
-      have := h a (List.mem_cons_self a t) hp
+      have := h a List.mem_cons_self hp
       rw [Nat.add_mul, Nat.one_mul]; omega
 
 theorem wsum_boolVecs (α β : Nat) : ∀ (n : Nat),
