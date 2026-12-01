@@ -57,7 +57,7 @@ The build prints the axiom dependencies of the final theorem.
 ```
 
 
-## v2 proof coverage
+## Proof coverage
 
 The declarations below are in `TotalDomination` unless a different
 namespace is given.

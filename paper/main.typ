@@ -30,7 +30,7 @@
   #v(0.5em)
   #text(11pt)[Andrew MacKenzie] \
   #text(9pt)[#link("mailto:andrew@xyzzyy.dev")[andrew\@xyzzyy.dev] #h(1em) #link("https://orcid.org/0009-0001-3913-4693")[ORCID: 0009-0001-3913-4693]] \
-  #text(9pt)[November 2026]
+  #text(9pt)[December 2026]
 ]
 #v(1.0em)
 #block(inset: (x: 2.2em))[
@@ -245,7 +245,6 @@ If the updated run length is strictly less than $w$, then at least one $A$ verte
 Taking the trace sums over all cyclic state sequences whose ending state equals their starting state. If at least one block $A_i$ is non-full, the reset to state $0$ at that block uniquely determines the state at every index around the cycle. If all $m$ blocks are full, then because $m >= w$ the only consistent fixed state is $w$. Hence every valid variable subset $X$ is counted exactly once with weight $x^(|X|)$. #qed
 
 #figure(
-  placement: auto,
   table(
     columns: (1.1fr, 1fr, 1fr),
     align: (left, center, center),
@@ -268,7 +267,6 @@ Taking the trace sums over all cyclic state sequences whose ending state equals 
 ) <tab-small>
 
 #figure(
-  placement: auto,
   image("valley_plot.svg", width: 100%),
   caption: [Exact total domination coefficients near the valleys of $G_1$ (left) and $G_2$ (right), normalized by the valley value $d_t (G, k_2)$. Note the different vertical scales.],
 ) <fig-valleys>
@@ -284,7 +282,6 @@ Eliminating the global hub $h$ reduces the order by more than a factor of three 
 @tab-profiles gives the eight $B$-root profiles per cell for each graph.
 
 #figure(
-  placement: auto,
   table(
     columns: (0.65fr, 0.95fr, 1.3fr, 1.3fr, 0.8fr),
     align: (center, center, center, center, center),
@@ -314,11 +311,10 @@ $ D_t (L_r, x) = F_U (x) dot F_W (x). $
 On the $U$-side, every private leaf has a unique neighbor (its guard), forcing all $35 dot 34 = 1 thin 190$ guards into $S inter U$; these guards already dominate all $B$ roots and leaves. Each of the $105$ $A$-roots is dominated only by its incident bridges, which form $105$ pairwise disjoint sets of size $beta_r$ ($beta_1 = 25$, $beta_2 = 26$, $beta_3 = 27$). Thus
 $ F_U (x) = x^(1190) ((1+x)^(beta_r) - 1)^(105). $
 
-On the $W$-side, call the $3$-element $A$-bundle in a cell *full* if all three of its $A$ roots lie in $S$, and record the incomplete bundles of layer $ell in ZZ_7$ by a $5$-bit mask $sigma_ell in {0,1}^5$. Each full $A$-bundle contributes $x^3$ and each incomplete bundle contributes $(1+x)^3 - x^3$. A $B$ root is forced into $S$ whenever any of its coupled $A$-bundles (in layer $ell$ or $ell - 1$) is incomplete (so that the bridges connecting it to missing $A$ roots remain dominated). A selected $B$ root with $g$ guards leaves all $2g$ leaves unconstrained, contributing $x(1+x)^(2g)$; an omitted $B$ root forces at least one of each guard's two leaves into $S$, contributing $((1+x)^2 - 1)^g$. The $32 times 32$ matrix $T_r(x)$ has the previous layer’s mask as its row and the current layer’s mask as its column. The entry multiplies the current layer’s $A$-bundle weights by the weights for its $B$ roots and their leaves. An optional $B$ root contributes the sum of its selected and omitted weights. The trace closes the transition from layer $6$ to layer $0$, giving
+On the $W$-side, call the $3$-element $A$-bundle in a cell *full* if all three of its $A$ roots lie in $S$, and record the incomplete bundles of layer $ell in ZZ_7$ by a $5$-bit mask $sigma_ell in {0,1}^5$. Each full $A$-bundle contributes $x^3$ and each incomplete bundle contributes $(1+x)^3 - x^3$. A $B$ root is forced into $S$ whenever any of its coupled $A$-bundles (in layer $ell$ or $ell - 1$) is incomplete (so that the bridges connecting it to missing $A$ roots remain dominated). A selected $B$ root with $g$ guards leaves all $2g$ leaves unconstrained, contributing $x(1+x)^(2g)$; an omitted $B$ root forces at least one of each guard's two leaves into $S$, contributing $((1+x)^2 - 1)^g$. The $32 times 32$ matrix $T_r (x)$ has the previous layer’s mask as its row and the current layer’s mask as its column. The entry multiplies the current layer’s $A$-bundle weights by the weights for its $B$ roots and their leaves. An optional $B$ root contributes the sum of its selected and omitted weights. The trace closes the transition from layer $6$ to layer $0$, giving
 $ F_W (x) = tr(T_r (x)^7). $
 
 #figure(
-  placement: auto,
   table(
     columns: (auto, auto, auto, auto, auto, auto, auto),
     align: (center, right, right, center, center, center, center),
@@ -333,7 +329,6 @@ $ F_W (x) = tr(T_r (x)^7). $
 ) <tab-layered>
 
 #figure(
-  placement: auto,
   image("layered_valleys.svg", width: 100%),
   caption: [Exact total domination coefficients near the strict valleys of $L_1$, $L_2$, and $L_3$, normalized by each graph's valley value $d_t (L_r, j)$. Green markers indicate the surrounding peaks and red markers indicate the valleys.],
 ) <fig-layered-valleys>
@@ -381,7 +376,7 @@ The sharpness construction rules out a mode at $ceil(n/2)$. Its total domination
 
 We prove Theorem D by counting complements of total dominating sets. A subset $S subset.eq V(G)$ of size $n - r$ is total dominating if and only if its complement $T = V(G) without S$ of size $r$ contains no open neighborhood $N(v)$. Setting $F$ to be the set of *forced vertices* (vertices $u$ such that $N(w) = {u}$ for some leaf $w$), every valid complement must avoid $F$, so $d_t (G, n - r)$ equals the number $c_r$ of $r$-subsets of $U = V(G) without F$ avoiding the family $fam(B)$ of open neighborhoods disjoint from $F$. Each forced vertex accounts for a distinct singleton neighborhood discarded when forming $fam(B)$. Thus $|fam(B)| <= |U|$, and if $G$ has no isolated vertices, every remaining neighborhood has size at least $2$. The complement counts reverse the coefficient sequence, which preserves unimodality.
 
-#proof *Proof of Theorem D.* If $G$ has an isolated vertex, $D_t (G,x) = 0$ is trivially unimodal; assume therefore that $delta(G) >= 1$. Write $c_r (fam(F))$ for the number of $r$-subsets of $U$ avoiding every set in a family $fam(F)$, and abbreviate $c_r = c_r (fam(B))$. Since the avoiding family is downward closed, double-counting inclusions between consecutive ranks gives $(r+1) c_(r+1) <= (|U| - r) c_r$, so $c_(r+1) <= c_r$ for all $r >= floor(abs(U)/2)$. A failure of unimodality requires a strict decrease followed by a later strict increase. Both comparisons must precede the weakly decreasing tail.
+#proof If $G$ has an isolated vertex, $D_t (G,x) = 0$ is trivially unimodal; assume therefore that $delta(G) >= 1$. Write $c_r (fam(F))$ for the number of $r$-subsets of $U$ avoiding every set in a family $fam(F)$, and abbreviate $c_r = c_r (fam(B))$. Since the avoiding family is downward closed, double-counting inclusions between consecutive ranks gives $(r+1) c_(r+1) <= (|U| - r) c_r$, so $c_(r+1) <= c_r$ for all $r >= floor(abs(U)/2)$. A failure of unimodality requires a strict decrease followed by a later strict increase. Both comparisons must precede the weakly decreasing tail.
 
 Two elementary bounds govern these low-rank differences:
 + *Kruskal–Katona rank ceiling.* Because the avoiding family is downward closed, if $c_r <= binom(2r + 1, r)$, then the Kruskal–Katona shadow bound forces $c_(r+1) <= c_r$ (comparing with an initial segment of colex order, since $binom(t, r+1) <= binom(t, r)$ for all $t <= 2r + 1$). In particular, at $r = 4$ any avoiding family with $c_4 <= binom(9, 4) = 126$ satisfies $c_5 <= c_4$ and cannot form a valley at rank $4$.
@@ -410,7 +405,7 @@ As an independent computational cross-check, `verification/small/` also runs an 
 
 = Formal verification in Lean 4 <sec-lean>
 
-Lean 4.19.0 @Lean with Mathlib revision `c44e0c8` verifies Theorems A through D. The axiom audit of the exported theorems reports only `propext`, `Classical.choice`, and `Quot.sound`. The non-unimodality proof for $G(18000, 210, 359)$ also builds in standalone Lean. @tab-lean gives the main Lean theorem for each result; `mathlib/README.md` in the companion repository lists the supporting lemmas and build commands.
+Lean 4.19.0 @Lean with Mathlib revision `c44e0c8` verifies Theorems A through D and the bounded-degree construction of Section 8. The axiom audit of the exported theorems reports only `propext`, `Classical.choice`, and `Quot.sound`. The non-unimodality proof for $G(18000, 210, 359)$ also builds in standalone Lean. @tab-lean gives the main Lean theorem for each result; `mathlib/README.md` in the companion repository lists the supporting lemmas and build commands.
 
 #figure(
   placement: auto,
@@ -426,7 +421,7 @@ Lean 4.19.0 @Lean with Mathlib revision `c44e0c8` verifies Theorems A through D.
       table.header([*Result*], [*Lean module*], [*Main theorem*], [*What Lean verifies*]),
       [A], [`AnalyticCounterexample`], [`analytic_counterexample`],
       [Integer bounds for the $2^(-68)$ valley margin at the stated indices.],
-      [B(i)], [`RingCounterexampleG1`, `RingCounterexampleG2`], [`ringG1_strict_bimodal`, `ringG2_strict_bimodal`],
+      [B(i)], [`RingCounterexampleG1`, `RingCounterexampleG2`], [`ringG1_certificate`, `ringG2_certificate`],
       [Exact coefficients and strict bimodality for $G_1$ and $G_2$, with $21 thin 631$ and $24 thin 332$ adjacent comparisons.],
       [B(ii)], [`LayeredCounterexamples`], [`layered_counterexample`],
       [Graph structure, edge counts, the cyclic $32 times 32$ transfer formula, and the nine coefficients that certify the three valleys.],
@@ -457,6 +452,5 @@ For the finite certificates in Theorem B, set $B=2^(n+1)$. Every coefficient is 
 
 *Use of AI tools.* Large language model assistants were used during this work to explore candidate graph constructions, write verification scripts, assist with the Lean 4 formalization, and edit the exposition. Lean 4 formally verifies Theorems A–D using only its standard axioms, and independent exact-arithmetic scripts cross-check the finite computations; the author takes full responsibility for the contents of this paper.
 
-#pagebreak(weak: true)
-#show bibliography: set text(size: 9.8pt)
+#show bibliography: set text(size: 9.2pt)
 #bibliography("refs.bib", style: "ieee")
