@@ -1,10 +1,10 @@
 # Counterexamples to the Unimodality of Total Domination Polynomials
 
-[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24519568.svg)](https://doi.org/10.5281/zenodo.24519568)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24519567.svg)](https://doi.org/10.5281/zenodo.24519567)
 
 Code and data for the paper
 
-> Andrew MacKenzie, *Counterexamples to the Unimodality of Total Domination Polynomials* (2026). DOI: [10.5281/zenodo.24519568](https://doi.org/10.5281/zenodo.24519568).
+> Andrew MacKenzie, *Counterexamples to the Unimodality of Total Domination Polynomials* (2026). DOI: [10.5281/zenodo.24519567](https://doi.org/10.5281/zenodo.24519567).
 
 Alikhani and Jafari conjectured that the total domination polynomial of every graph is unimodal (arXiv:1605.02222, Conjecture 2.9). The paper gives connected bipartite counterexamples. The smallest has 6,580 vertices. The paper also proves that every graph on at most 12 vertices is unimodal, and that minimum degree at least log₂ n + log₂ log₂ n + 1 forces a mode at ⌈n/2⌉, which is sharp up to an additive constant. Using Latheeshkumar's prism identity and Chalmers's Lean library, it also gives graphs of maximum degree at most 10,887 with arbitrarily many deep valleys.
 
