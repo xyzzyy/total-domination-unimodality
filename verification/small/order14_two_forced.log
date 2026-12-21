@@ -1,0 +1,10 @@
+q=12 j=0 shapes=9 early=9 marked=0 double=0
+q=12 j=1 shapes=50 early=50 marked=0 double=0
+q=12 j=2 shapes=738 early=738 marked=311 double=0
+q=12 j=3 shapes=7355 early=7355 marked=8271 double=5847
+q=12 j=4 shapes=39688 early=0 marked=56460 double=173295
+q=12 j=5 shapes=110062 early=0 marked=0 double=1074735
+Completed mode 12 with audit
+real 0.17
+user 0.17
+sys 0.00

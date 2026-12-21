@@ -1,0 +1,31 @@
+q=12 j=0 shapes=9 early=9 marked=0 double=0
+q=12 j=1 shapes=50 early=50 marked=0 double=0
+q=12 j=2 shapes=738 early=738 marked=311 double=0
+q=12 j=3 shapes=7355 early=7355 marked=8271 double=5847
+q=12 j=4 shapes=39688 early=0 marked=56460 double=173295
+q=12 j=5 shapes=110062 early=0 marked=0 double=1074735
+Completed mode 12 with audit
+q=13 j=0 shapes=10 early=10 marked=0 label_shapes=0 eligible=0 pair=0 sorted=0 budget=0 roots=0 nodes=0 cuts=0 leaves=0 high_drops=0 exact=0
+q=13 j=1 shapes=76 early=76 marked=0 label_shapes=0 eligible=0 pair=0 sorted=0 budget=0 roots=0 nodes=0 cuts=0 leaves=0 high_drops=0 exact=0
+q=13 j=9 shapes=114958 early=0 marked=0 label_shapes=261 eligible=23364 pair=4788 sorted=5 budget=5 roots=4 nodes=7 cuts=6 leaves=0 high_drops=0 exact=0 p3=4788
+q=13 j=10 shapes=18746 early=0 marked=0 label_shapes=36 eligible=16711 pair=15781 sorted=30 budget=30 roots=29 nodes=2683 cuts=3609 leaves=0 high_drops=0 exact=0 p3=15781
+Completed mode 13 with audit
+q=13 j=2 shapes=1258 early=0 marked=278
+Completed mode 13 with audit
+q=14 j=0 shapes=13 early=13 marked=0 pair=0 sorted=0 budget=0 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0
+q=14 j=1 shapes=102 early=0 marked=0 pair=3 sorted=3 budget=3 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0 p9=3
+q=14 j=2 shapes=2145 early=0 marked=0 pair=149 sorted=86 budget=32 roots=5 p0_rank5=0 nodes=9 leaves=0 exact=0 no_rise=0 p8=9 p9=41 p10=87 p11=12
+q=14 j=3 shapes=32391 early=0 marked=0 pair=7168 sorted=1341 budget=791 roots=23 p0_rank5=0 nodes=49 leaves=1 exact=1 no_rise=1 p8=237 p9=1921 p10=3732 p11=1278
+q=14 j=4 shapes=273317 early=0 marked=0 pair=98136 sorted=5761 budget=4843 roots=175 p0_rank5=0 nodes=733 leaves=7 exact=6 no_rise=6 p7=488 p8=8861 p9=41300 p10=47487
+q=14 j=5 shapes=1220116 early=0 marked=0 pair=479468 sorted=8053 budget=8053 roots=1057 p0_rank5=0 nodes=25795 leaves=147 exact=114 no_rise=114 p6=55 p7=21440 p8=171995 p9=285978
+q=14 j=6 shapes=2906798 early=0 marked=0 pair=1169785 sorted=6559 budget=6559 roots=490 p0_rank5=0 nodes=25602 leaves=1978 exact=1612 no_rise=1612 p6=4005 p7=355035 p8=810745
+q=14 j=7 shapes=3773992 early=0 marked=0 pair=1506075 sorted=4062 budget=4062 roots=142 p0_rank5=0 nodes=1878 leaves=0 exact=0 no_rise=0 p6=243516 p7=1262559
+q=14 j=8 shapes=2724786 early=0 marked=0 pair=986170 sorted=1856 budget=1856 roots=33 p0_rank5=0 nodes=81 leaves=0 exact=0 no_rise=0 p5=5040 p6=981130
+q=14 j=9 shapes=1109296 early=0 marked=0 pair=264006 sorted=715 budget=715 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0 p5=264006
+q=14 j=10 shapes=255621 early=0 marked=0 pair=14805 sorted=111 budget=111 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0 p4=14805
+q=14 j=11 shapes=32957 early=0 marked=0 pair=0 sorted=0 budget=0 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0
+q=14 j=12 shapes=2289 early=0 marked=0 pair=0 sorted=0 budget=0 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0
+q=14 j=13 shapes=78 early=0 marked=0 pair=0 sorted=0 budget=0 roots=0 p0_rank5=0 nodes=0 leaves=0 exact=0 no_rise=0
+q=14 j=14 shapes=1 early=0 marked=0 pair=0 sorted=0 budget=0 roots=0 p0_rank5=1 nodes=0 leaves=0 exact=0 no_rise=0
+Completed mode 14 with audit
+Brute-force graphs checked: 12346

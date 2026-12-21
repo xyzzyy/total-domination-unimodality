@@ -37,7 +37,7 @@
   #align(center)[*Abstract*]
   #v(0.35em)
   #set par(first-line-indent: (amount: 1.5em, all: true))
-  We construct connected bipartite graphs whose total domination polynomials are not unimodal. These graphs disprove a conjecture of Alikhani and Jafari. An analytic construction gives a valley coefficient less than $2^(-68)$ times each of two surrounding coefficients. Exact counts give smaller examples, including a graph on $6 thin 580$ vertices with maximum degree $25$. We prove unimodality for every graph on at most $12$ vertices, so the smallest counterexample has between $13$ and $6 thin 580$ vertices. By adapting a criterion for ordinary domination, we show that for $n >= 4$, minimum degree at least $log_2 n + log_2 log_2 n + 1$ guarantees unimodality with a mode at $ceil(n/2)$. This bound is sharp up to an additive constant for guaranteeing a mode at that index. Lean 4 verifies these results using only its standard axioms.
+  We construct connected graphs whose total domination polynomials are not unimodal, disproving a conjecture of Alikhani and Jafari. Our analytic example has a valley coefficient less than $2^(-68)$ times each of two surrounding coefficients. Exact transfer-matrix counts give a non-bipartite counterexample on $2 thin 966$ vertices and a bipartite one on $6 thin 580$ vertices with maximum degree $25$. We prove unimodality for every graph on at most $14$ vertices. Thus the smallest counterexample has between $15$ and $2 thin 966$ vertices. For $n >= 4$, minimum degree at least $log_2 n + log_2 log_2 n + 1$ guarantees unimodality with a mode at $ceil(n/2)$. This bound is sharp up to an additive constant for a mode at that index. Lean 4 verifies the six explicit bipartite counterexamples, the degree bound and its sharpness, and unimodality through order $12$.
 ]
 
 #v(1.5em)
@@ -47,11 +47,11 @@ Let $G$ be a finite simple graph with $n$ vertices. A subset $S subset.eq V(G)$ 
 $ D_t (G,x) = sum_(k=0)^n d_t (G,k) x^k. $
 A sequence $(a_0, dots, a_n)$ of real numbers is *unimodal* if it is weakly increasing up to some index $m$ (called a *mode*) and weakly decreasing thereafter. Equivalently, the sequence contains no *strict valley*, meaning no triple $i < j < k$ with $a_j < min(a_i, a_k)$.
 
-Alikhani and Jafari conjectured that the total domination polynomial of every graph is unimodal (@AJ16, Conjecture 2.9; circulated in 2016 and published in 2020). In the same work they proved unimodality for complete graphs and friendship graphs and used Hall’s marriage theorem to show that $d_t (G,i) <= d_t (G,i+1)$ for all $0 <= i < n/2$ (@AJ16, Theorem 2.8). Subsequent work established unimodality for certain lollipops and firecrackers, iterated coronas, book graphs, and helms, and verified unimodality computationally for all graphs of order at most $6$ @AJ21.
+Alikhani and Jafari conjectured that the total domination polynomial of every graph is unimodal (@AJ16, Conjecture 2.9; circulated in 2016 and published in 2020). In the same work they proved unimodality for complete graphs and friendship graphs and used Hall’s marriage theorem to show that $d_t (G,i) <= d_t (G,i+1)$ for all $0 <= i < n/2$ (@AJ16, Theorem 2.8). Subsequent work established unimodality for certain lollipops and firecrackers, iterated coronas, book graphs, and helms, verified unimodality computationally for all graphs of order at most $6$, and adapted a method of Beaton and Brown @BB to show that minimum degree $delta >= 2 log_2 n + 1$ guarantees unimodality with a mode at $ceil(n/2)$ (@AJ21, Theorem 3.11).
 
-The corresponding unimodality question for ordinary (closed-neighborhood) domination polynomials, posed earlier by Alikhani and Peng @AP, has been studied extensively. Beaton and Brown proved unimodality for paths, cycles, complete multipartite graphs, and graphs with minimum degree at least $2 log_2 n$ (hence asymptotically almost all graphs), while showing that ordinary domination polynomials need not be log-concave @BB. Further unimodal families, root bounds, and partial monotonicity results were obtained by Bencs, Csikvári, and Regts @BCR, Zhang @Z, Burcroff and O’Brien @BO, and Omar @O, while Beaton and Schoonhoven @BS24 and Du, Heilman, and Panova @DHP26 constructed trees whose ordinary domination polynomials fail log-concavity (without necessarily failing unimodality). Recently, Chalmers @Chalmers26 and an Evidence Press preprint @EP independently refuted the Alikhani–Peng conjecture, with Chalmers constructing connected bounded-degree bipartite graphs having arbitrarily many deep peaks and @EP also identifying the sharp minimum-degree scale $log_2 n + log_2 log_2 n + O(1)$ for a central mode in ordinary domination.
+The corresponding unimodality question for ordinary (closed-neighborhood) domination polynomials, posed earlier by Alikhani and Peng @AP, has been studied extensively. Beaton and Brown proved unimodality for paths, cycles, complete multipartite graphs, and graphs with minimum degree at least $2 log_2 n$ (hence asymptotically almost all graphs), while showing that ordinary domination polynomials need not be log-concave @BB. Further unimodal families, root bounds, and partial monotonicity results were obtained by Bencs, Csikvári, and Regts @BCR, Zhang @Z, Burcroff and O’Brien @BO, and Omar @O, while Beaton and Schoonhoven @BS24 and Du, Heilman, and Panova @DHP26 constructed trees whose ordinary domination polynomials fail log-concavity (without necessarily failing unimodality). Silverman @Silverman26 refuted the Alikhani–Peng conjecture in July 2026. Chalmers @Chalmers26 and an Evidence Press preprint @EP then gave further counterexamples, with Chalmers constructing connected bounded-degree bipartite graphs having arbitrarily many deep peaks and @EP also identifying the sharp minimum-degree scale $log_2 n + log_2 log_2 n + O(1)$ for a central mode in ordinary domination.
 
-Although total domination differs from ordinary domination because selected vertices must themselves be dominated by other selected vertices, combining the two-phase concentration estimates in Chalmers’s Proposition 3.2 @Chalmers26 with Latheeshkumar’s prism identity $D_t (K_2 square H, x) = D(H, x)^2$ for bipartite $H$ (@Latheesh17, Theorem 5.2.1) already yields an indirect existence proof of connected bounded-degree counterexamples to Alikhani–Jafari with arbitrarily many strict valleys (see Section 8). We give direct counterexamples, prove a minimum-degree threshold for a central mode that is sharp up to an additive constant, and exclude counterexamples through order $12$. Lean 4 verifies all four theorems.
+Although total domination differs from ordinary domination because selected vertices must themselves be dominated by other selected vertices, combining the two-phase concentration estimates in Chalmers’s Proposition 3.2 @Chalmers26 with Latheeshkumar’s prism identity $D_t (K_2 square H, x) = D(H, x)^2$ for bipartite $H$ (@Latheesh17, Theorem 5.2.1) already yields an indirect existence proof of connected bounded-degree counterexamples to Alikhani–Jafari with arbitrarily many strict valleys (see @sec-concluding). In concurrent work, Schubr @Schubr26 constructed direct counterexamples: connected bipartite graphs of minimum degree $2$ on $O(p^5)$ vertices whose total and connected domination polynomials coincide and have at least $p + 1$ peak regions. The first version of this paper and @Schubr26 were posted on 25 and 29 November 2026, respectively. Here we give explicit counterexamples down to $2 thin 966$ vertices, show that the prism construction gives any number of valleys of any prescribed relative depth with maximum degree at most $10 thin 887$, determine the sharp minimum-degree scale for a central mode, and exclude counterexamples through order $14$. Lean 4 verifies Theorems A, B(i)–(ii), C, and D through order $12$; the $2 thin 966$-vertex graph and orders $13$–$14$ are checked by independent exact computations (@sec-lean).
 
 #result("A", "Analytic counterexample")[
   The graph $G = G(18000,210,359)$ defined in @sec-construction is simple, connected, and bipartite, has no isolated vertices, and has $4 thin 094 thin 226 thin 002$ vertices. At indices $k_1 = 2 thin 050 thin 344 thin 001$, $k_2 = 2 thin 050 thin 725 thin 001$, and $k_3 = 2 thin 051 thin 157 thin 001$,
@@ -60,7 +60,7 @@ Although total domination differs from ordinary domination because selected vert
 
 #result("B", "Smaller explicit counterexamples")[
   #set enum(numbering: "(i)")
-  There exist connected bipartite graphs without isolated vertices whose total domination polynomials fail to be unimodal at much smaller orders:
+  There exist connected graphs without isolated vertices whose total domination polynomials fail to be unimodal at much smaller orders. The graphs in (i) and (ii) are bipartite.
   + *(Hub-ring graphs, strictly bimodal.)* The graphs $G_1$ and $G_2$ on $22 thin 601$ and $25 thin 423$ vertices defined in @sec-small-ring satisfy
     $ d_t (G_1, 11 thin 843) > d_t (G_1, 11 thin 858) < d_t (G_1, 11 thin 888),
       quad d_t (G_2, 13 thin 299) > d_t (G_2, 13 thin 356) < d_t (G_2, 13 thin 380). $
@@ -69,14 +69,19 @@ Although total domination differs from ordinary domination because selected vert
     $ d_t (L_1, 4 thin 054) > d_t (L_1, 4 thin 064) < d_t (L_1, 4 thin 072), $
     $ d_t (L_2, 4 thin 105) > d_t (L_2, 4 thin 115) < d_t (L_2, 4 thin 128), $
     $ d_t (L_3, 4 thin 149) > d_t (L_3, 4 thin 175) < d_t (L_3, 4 thin 183). $
+  + *(Shared-gate graph on $2 thin 966$ vertices.)* The graph $S$ defined in @sec-shared is non-bipartite, has $5 thin 629$ edges, and satisfies
+    $ d_t (S, 1 thin 612) > d_t (S, 1 thin 617) < d_t (S, 1 thin 620). $
+    Its coefficient sequence has support $[211, 2 thin 966]$, has no equal adjacent nonzero entries, and has its only local maxima at $1 thin 612$ and $1 thin 620$.
 ]
 
 #result("C", "Minimum-degree threshold for a central mode")[
   Let $n >= 4$, $L = log_2 n$, and let $delta$ be the minimum degree of an $n$-vertex graph $G$. If $delta >= L + log_2 L + 1$, then $D_t (G,x)$ is unimodal with a mode at $ceil(n/2)$. Conversely, for every sufficiently large $n$ there exists a bipartite graph of order $n$ with minimum degree $floor(L + log_2 L - 3)$ satisfying $d_t (G, ceil(n/2) + 1) > d_t (G, ceil(n/2))$. Hence the least minimum degree guaranteeing a mode at $ceil(n/2)$ for all $n$-vertex graphs is $L + log_2 L + O(1)$.
 ]
 
+Theorem C gives the minimum-degree threshold for a *central* mode up to an additive constant. Allowing a later mode halves the leading term. For both total and ordinary domination, the minimum-degree threshold for unimodality is $1/2 log_2 n + log_2 log_2 n + O(1)$ (@MacKenzie26b, Theorem 1). We apply this result in @sec-degree-unimodality.
+
 #result("D", "Exclusion of small orders")[
-  For every finite simple graph $G$ of order $n <= 12$ (including disconnected graphs and graphs with isolated vertices), the total domination polynomial $D_t (G,x)$ is unimodal. Together with Theorem B(ii), the minimum order of a non-unimodal total domination polynomial lies in $[13, 6 thin 580]$.
+  For every finite simple graph $G$ of order $n <= 14$ (including disconnected graphs and graphs with isolated vertices), the total domination polynomial $D_t (G,x)$ is unimodal. Together with Theorem B, the minimum order of a non-unimodal total domination polynomial lies in $[15, 2 thin 966]$, and the minimum order of a bipartite counterexample lies in $[15, 6 thin 580]$.
 ]
 
 = Hub-ring construction <sec-construction>
@@ -91,14 +96,14 @@ Let $m,p >= 1$, $1 <= w <= m$, $d >= 0$, and $q_0, dots, q_(m-1) >= 0$ be intege
 No other vertices or edges are present. Denote the set of variable vertices by #Vvar, and call the leaf together with all clause vertices the *free vertices*. There are $|Vvar| = P + (1+d)Q$ variable vertices and $Q(d + w p)$ clause vertices, so setting $C = 1 + Q(d + w p)$ for the number of free vertices gives
 $ |V(G)| = 1 + C + P + (1+d)Q, quad |E(G)| = 1 + P + (1+d)Q + 2Q(d + w p). $
 
-For the analytic proof in Section 3 we specialize to the uniform case $w=3$, $d=1$, and $q_i = q >= 1$ for all $i$, writing $G(m,p,q) = G_(3,1)(m,p;(q,dots,q))$ for $m >= 3$. In this case we abbreviate $Z_(i,b,0)$ and $z_(i,b,0)$ to $Z_(i,b)$ and $z_(i,b)$, so that $Q = m q$ and $C = 1 + m q + 3 m p q$.
-
-When $w = m$ (full coupling across all blocks) and $d = 1$, the bipartite constraint graph whose edges are the neighborhoods of clause vertices is the two-phase construction of Bhattacharyya and Kahn (@BK13, Section 2), where valid variable subsets correspond to vertex covers (complements of independent sets). The hub and leaf translate vertex-cover constraints into total domination. With fixed block sizes and window width $w$, the number of clause vertices grows linearly in $m$. Section 3 shows that the valley survives the free-vertex factor $(1+x)^C$ at the chosen parameters.
-
 #figure(
   image("construction.svg", width: 91%),
   caption: [Clause vertices incident to a single variable vertex $B_(i,b)$ in $G(m,2,q)$. The variable vertices $A_(i-s,a)$ belong to blocks $i-2$, $i-1$, and $i$.],
 ) <fig-construction>
+
+For the analytic proof in Section 3 we specialize to the uniform case $w=3$, $d=1$, and $q_i = q >= 1$ for all $i$, writing $G(m,p,q) = G_(3,1)(m,p;(q,dots,q))$ for $m >= 3$. In this case we abbreviate $Z_(i,b,0)$ and $z_(i,b,0)$ to $Z_(i,b)$ and $z_(i,b)$, so that $Q = m q$ and $C = 1 + m q + 3 m p q$.
+
+When $w = m$ (full coupling across all blocks) and $d = 1$, the bipartite constraint graph whose edges are the neighborhoods of clause vertices is the two-phase construction of Bhattacharyya and Kahn (@BK13, Section 2), where valid variable subsets correspond to vertex covers (complements of independent sets). The hub and leaf translate vertex-cover constraints into total domination. With fixed block sizes and window width $w$, the number of clause vertices grows linearly in $m$. Section 3 shows that the valley survives the free-vertex factor $(1+x)^C$ at the chosen parameters.
 
 #env("Lemma", title: [Characterization of total dominating sets])[
   A subset $S subset.eq V(G)$ is a total dominating set if and only if $h in S$ and the variable subset $X = S inter Vvar$ intersects the two-element neighborhood of every clause vertex. Call such a subset $X subset.eq Vvar$ *valid*. The membership of every free vertex in $S$ is unconstrained.
@@ -133,10 +138,10 @@ Notice that $fam(I)$ and $fam(I I)$ overlap (their intersection contains valid s
 
 Within $fam(I)$, every clause vertex is already dominated by its $B$ neighbor, so all $P$ vertices of type $A$ and all $Q$ vertices of type $Z$ are unconstrained; together with the hub and $C$ free vertices, $fam(I)$ contributes $x^(1+Q)(1+x)^(N_1)$ to $D_t (G,x)$. Within $fam(I I)$, every coupling clause $c_(i,b,s,a)$ is already dominated by its $A$ neighbor, leaving only the private clauses $z_(i,b)$, which allow three choices for each pair $(B_(i,b), Z_(i,b))$: two of size one and one of size two. Thus $fam(I I)$ contributes $x^(1+P+Q)(1+x)^C (2+x)^Q$ to $D_t (G,x)$.
 
-For the left peak, set $k_1 = 1 + Q + floor(N_1 / 2)$. Because the central binomial coefficient is a maximum among the $N_1 + 1$ terms summing to $2^(N_1)$, restricting to $fam(I)$ gives
+For the left coefficient, set $k_1 = 1 + Q + floor(N_1 / 2)$. Because the central binomial coefficient is a maximum among the $N_1 + 1$ terms summing to $2^(N_1)$, restricting to $fam(I)$ gives
 $ d_t (G,k_1) >= binom(N_1, floor(N_1/2)) >= B_1 := 2^(N_1)/(N_1 + 1). $
 
-For the right peak, set $k_3 = 1 + P + Q + floor(C/2) + Q/3$. Let $a_j = binom(Q,j) 2^(Q-j)$ for $0 <= j <= Q$. Since $a_(j+1)/a_j = (Q-j)/(2(j+1))$, the sequence $(a_j)$ increases up to $j = Q/3$ and decreases thereafter, so $a_(Q/3)$ is a maximum among the $Q+1$ terms summing to $3^Q$. Retaining only the single convolution term $(floor(C/2), Q/3)$ from $fam(I I)$ gives
+For the right coefficient, set $k_3 = 1 + P + Q + floor(C/2) + Q/3$. Let $a_j = binom(Q,j) 2^(Q-j)$ for $0 <= j <= Q$. Since $a_(j+1)/a_j = (Q-j)/(2(j+1))$, the sequence $(a_j)$ increases up to $j = Q/3$ and decreases thereafter, so $a_(Q/3)$ is a maximum among the $Q+1$ terms summing to $3^Q$. Retaining only the single convolution term $(floor(C/2), Q/3)$ from $fam(I I)$ gives
 $ d_t (G,k_3) >= binom(C, floor(C/2)) binom(Q, Q/3) 2^(Q - Q/3)
   >= B_3 := (2^C 3^Q)/((C+1)(Q+1)). $
 
@@ -197,7 +202,7 @@ $ (2^(p+q) + 2^q L) L = 2^587 + 2^395 < 2^587 + 2^569 = 2^569 (1 + 2^18) < 3^359
     [$lg_2 U_2 <=$], [$C lg_2(alpha + beta) + Q lg_2(alpha(alpha + 2beta))$ \ $quad - s lg_2 alpha - (C + 2Q - s) lg_2 beta$], [$-104.193$],
     [$lg_2 U_3 <=$], [$C + lg_2 m + q + 18$ \ $quad + (m - 1)(q lg_2 3 + lg_2(1 + 2^(-18)))$], [$-150.087$],
   ),
-  caption: [Logarithmic forms of the peak lower bounds $B_1, B_3$ and upper bounds for $U_1, U_2, U_3$, together with their offsets from $N_1$ rounded to three decimal places. Here $t = 2676/2675$ and $(alpha, beta) = (2374, 2375)$.],
+  caption: [Logarithmic forms of the lower bounds $B_1, B_3$ and upper bounds for $U_1, U_2, U_3$, together with their offsets from $N_1$ rounded to three decimal places. Here $t = 2676/2675$ and $(alpha, beta) = (2374, 2375)$.],
 ) <tab-margins>
 
 To certify the numerical comparisons in @tab-margins without relying on floating-point rounding, write any positive rational $u$ as $u = 2^a y$ with $a in ZZ$ and $1 <= y < 2$, and set $z = (y-1)/(y+1) in [0, 1/3)$. From the identity $ln y = ln((1+z)/(1-z)) = 2 sum_(j=0)^infinity z^(2j+1)/(2j+1)$, truncating after $j = 23$ and bounding the tail by a geometric series gives $S(z) <= ln y <= S(z) + R(z)$, where
@@ -210,17 +215,11 @@ The script `verify_rational.py` substitutes these enclosures into @tab-margins u
 $ d_t (G, k_2) <= U_1 + U_2 + U_3 < 2^(-68) min(B_1, B_3) <= 2^(-68) min(d_t (G, k_1), d_t (G, k_3)). $
 Combining this with @lem-graph proves Theorem A. #qed
 
-Lean verifies the same margin at these indices by a separate integer argument (Section 7).
+Lean verifies the same margin at these indices by a separate integer argument (@sec-lean).
 
 == Intuition: why two competing phases produce a valley
 
-Families $fam(I)$ and $fam(I I)$ have total masses $2^C 2^(P+Q)$ and $2^C 3^Q$, with per-block growth-rate ratio $3^q slash 2^(p+q) = 2^(q(lg_2(3/2) - p/q))$. Choosing the rational approximation $p/q = 210/359$ leaves an imbalance of only $q lg_2 3 - (p+q) approx 0.001538$ bits per block, or about $27.7$ bits across the entire ring.
-
-Conditioned on its variable subset lying in $fam(I)$ or $fam(I I)$, the cardinality of a uniformly random total dominating set is distributed as
-$ 1 + Q + "Bin"(N_1, 1/2)
-  quad "and" quad
-  1 + P + Q + "Bin"(C, 1/2) + "Bin"(Q, 1/3), $
-respectively, where the two binomial summands in the second law are independent. Their means are separated by $P/2 - Q/6 = m(3p - q)/6 = 813 thin 000$, while their standard deviations are approximately $31 thin 968$ and $31 thin 950$, so the means lie roughly $25.4$ standard deviations apart. Meanwhile, each $(0,1)$ transition in a mixed word forces a block of $A$ vertices to be full without unlocking its $B$ vertices, incurring a domain-wall penalty of $2^(-p)$ (comparable to $(2/3)^q$). The coarse bounds in @tab-margins spend most of the vertex budget overcoming the smoothing factor $(1+x)^C$ analytically; exact transfer-matrix calculations shrink the required order by nearly six orders of magnitude.
+Families $fam(I)$ and $fam(I I)$ have total masses $2^C 2^(P+Q)$ and $2^C 3^Q$; choosing $p/q = 210/359 approx lg_2(3/2)$ balances them to within $0.001538$ bits per block (about $27.7$ bits across the ring). Conditioned on $fam(I)$ or $fam(I I)$, the cardinality of a random total dominating set is distributed as $1 + Q + "Bin"(N_1, 1/2)$ or $1 + P + Q + "Bin"(C, 1/2) + "Bin"(Q, 1/3)$ (independent summands). Their means lie $P/2 - Q/6 = 813 thin 000$ apart—about $25.4$ standard deviations ($approx 31 thin 960$)—while mixed words are suppressed. In the relaxed transfer matrix $W$ of @lem-mixed, which drops the constraint from $tau_(j+2)$ to give an upper bound, each $(0,1)$ domain wall has weight $W_(0,1) = 2^(-p) W_(0,0)$. The coarse bounds in @tab-margins spend most of the vertex budget overcoming the smoothing factor $(1+x)^C$ analytically; exact transfer matrices shrink the required order by nearly six orders of magnitude.
 
 = Smaller counterexamples via exact transfer matrices
 
@@ -271,7 +270,7 @@ Taking the trace sums over all cyclic state sequences whose ending state equals 
   caption: [Exact total domination coefficients near the valleys of $G_1$ (left) and $G_2$ (right), normalized by the valley value $d_t (G, k_2)$. Note the different vertical scales.],
 ) <fig-valleys>
 
-The two FLINT recurrences in `graph_exact.py` compute the full polynomials, and Lean verifies the six displayed coefficients and all $21 thin 631$ and $24 thin 332$ adjacent comparisons on the respective supports (Section 7). The script `audit_ntt.py` checks the six coefficients modulo two primes. The independent script `independent_check.py` reconstructs those integers using the Chinese remainder theorem.
+The two FLINT recurrences in `graph_exact.py` compute the full polynomials, and Lean verifies the six displayed coefficients and all $21 thin 631$ and $24 thin 332$ adjacent comparisons on the respective supports (@sec-lean). The script `audit_ntt.py` checks the six coefficients modulo two primes. The independent script `independent_check.py` reconstructs those integers using the Chinese remainder theorem.
 
 == Hub-free layered counterexamples with private leaves <sec-layered>
 
@@ -333,11 +332,58 @@ $ F_W (x) = tr(T_r (x)^7). $
   caption: [Exact total domination coefficients near the strict valleys of $L_1$, $L_2$, and $L_3$, normalized by each graph's valley value $d_t (L_r, j)$. Green markers indicate the surrounding peaks and red markers indicate the valleys.],
 ) <fig-layered-valleys>
 
-An independent backward recurrence starting from the $B$-root omission masks matches $tr(T_r (x)^7)$ identically across every degree in `verification/layered/certify_mixed_trim.py`, and Lean 4 kernel-verifies the exact polynomial factorization, graph structure, and all nine displayed coefficients in `LayeredCounterexamples.lean` (Section 7).
+An independent backward recurrence starting from the $B$-root omission masks matches $tr(T_r (x)^7)$ identically across every degree in `verification/layered/certify_mixed_trim.py`, and Lean 4 kernel-verifies the exact polynomial factorization, graph structure, and all nine displayed coefficients in `LayeredCounterexamples.lean` (@sec-lean).
 
-All six counterexamples in Theorems A and B also fail to be log-concave (and hence fail to be real-rooted by Newton’s inequalities): every superset of a total dominating set is again a total dominating set, so the nonzero coefficients of $D_t (G,x)$ have contiguous support, and any nonnegative log-concave sequence with contiguous support is unimodal.
+== A smaller non-bipartite counterexample <sec-shared>
+
+The graph $S$ of Theorem B(iii) combines the hub of @sec-construction with the bridges of @sec-layered. It replaces the guards and their leaves by four-cycles whose requirements are shared by two $B$ roots. There are $6$ cyclic layers (indexed by $ZZ_6$) of $5$ cyclic cells (indexed by $ZZ_5$). Each cell contains $3$ roots of type $A$, $7$ roots of type $B$ (labeled $0, dots, 6$), and $8$ four-cycles. The graph has the following vertices and edges:
+- a hub $h$ adjacent to a leaf $ell$ and to all $90$ $A$ roots and $210$ $B$ roots;
+- *bridges*: as in @sec-layered, each $B$ root has a set of cell offsets in its own layer and in the previous layer, and for every listed offset and every $A$ root in the corresponding cell there is a degree-two bridge vertex adjacent to that $B$ root and that $A$ root;
+- *four-cycles*: each four-cycle has two *sides*, $P = {p_1, p_2}$ and $R = {r_1, r_2}$, with the four edges $p_i r_k$. Each of its vertices has one further neighbor, a $B$ root of the same cell. For a side $P$, write $beta(P)$ for the set of $B$ roots adjacent to the opposite side $R$.
+
+@tab-shared lists the offsets. The two gates $(beta(P), beta(R))$ of the eight four-cycles in every cell are
+$ ({0,1},{0,3}), quad ({0,3},{2,3}), quad ({4},{0,4}), quad ({1,5},{2,5}), \
+  ({2,5},{3,5}), quad ({4,5},{4,5}), quad ({0,6},{0,6}), quad ({2,6},{4,6}). $
+When a gate has two roots, the two vertices of the opposite side are joined to different roots. When it has one root, both are joined to that root. All cells use the offsets in the second column of @tab-shared except cells $1$, $2$, and $3$ of layer $0$. In these cells, the changes in the third column remove two bundles of three bridges in total. Without these changes, the same construction gives a graph on $2 thin 972$ vertices whose coefficient sequence has a strict valley at $(1 thin 614, 1 thin 619, 1 thin 624)$.
+
+#figure(
+  table(
+    columns: (auto, auto, auto),
+    align: (center, center, left),
+    inset: (x: 7pt, y: 3.5pt),
+    stroke: (x, y) => (bottom: if y == 0 { 0.7pt } else { 0.35pt + luma(205) }),
+    table.header([*$B$ root*], [*Offsets (current; previous)*], [*Changes in layer $0$*]),
+    [$0$], [$1$; $1$], [],
+    [$1$], [$3, 4$; $0, 3$], [],
+    [$2$], [$1, 3$; $0$], [cell $3$: $1, 3$; $4$],
+    [$3$], [$0, 3$; $3$], [cell $3$: $0$; $3$],
+    [$4$], [$1, 2$; none], [cell $2$: $1, 4$; none \ cell $3$: $2$; $1$],
+    [$5$], [$4$; $1$], [],
+    [$6$], [$4$; $2, 3$], [cell $1$: $4$; $3$],
+  ),
+  caption: [Cell offsets of the bridges at the seven $B$ roots of each cell of $S$, in the current layer and the previous layer. Offsets are added modulo $5$ to the cell index of the $B$ root.],
+) <tab-shared>
+
+The graph $S$ has $2 + 90 + 210 + 1 thin 704 + 960 = 2 thin 966$ vertices, counting the hub and leaf, the roots, the bridges, and the four-cycle vertices. It has $301 + 3 thin 408 + 1 thin 920 = 5 thin 629$ edges, counting the edges at the hub, at the bridges, and at the four-cycles. The hub has maximum degree $301$. The graph is connected because the hub is adjacent to every root and every other vertex is adjacent to a root or to the hub. It is not bipartite: in the first four-cycle of a cell, $B$ root $0$ is adjacent to a vertex of each side, and these two vertices are adjacent.
+
+#env("Lemma", title: [Total dominating sets of $S$])[
+  A set $T subset.eq V(S)$ is a total dominating set if and only if $h in T$, each bridge has a neighbor in $T$, and $T inter P != emptyset$ for every side $P$ of a four-cycle with $beta(P) subset.eq.not T$. The leaf and the bridges may be chosen freely.
+] <lem-shared>
+
+#proof The leaf forces $h$ into $T$, and $h$ dominates $ell$ and every root. A bridge is dominated exactly when one of its two roots lies in $T$, and since there are bridges, such a root dominates $h$. A vertex $r_k$ of side $R$ is dominated by its $B$ root or by a vertex of $P$. Taking both vertices of $R$, the condition is that $P$ meets $T$ unless every root in $beta(P)$ lies in $T$. No vertex needs the leaf or a bridge as its only selected neighbor. #qed
+
+By @lem-shared, each side $P$ contributes $(1+x)^2$ when $beta(P) subset.eq T$ and $(1+x)^2 - 1$ otherwise. The constraint on $P$ depends only on the selected roots. A side therefore charges the factor $(1+x)^2 - 1$ as soon as one root of $beta(P)$ is omitted. When $beta(P)$ has two roots, omitting the second costs nothing more at that side. This sharing is the difference from @sec-layered, where each omitted $B$ root pays for its own guards.
+
+As in @sec-layered, record the incomplete $A$-bundles of layer $ell$ by a mask $sigma_ell in {0,1}^5$. A $B$ root is forced into $T$ when one of its bundles is incomplete. Given the masks of layers $ell - 1$ and $ell$, the entry of the $32 times 32$ matrix $M_ell (x)$ sums $x^(|Y|)$ times the four-cycle factors over the sets $Y$ of $B$ roots of layer $ell$ that contain every forced root, and multiplies by the $A$-bundle weights of layer $ell$. All layers except layer $0$ have the same matrix $M(x)$, and $M_0 (x)$ differs from it. The $1 thin 704$ bridges and the leaf are free, so
+$ D_t (S, x) = x (1+x)^(1705) tr(M_0 (x) M(x)^5). $
+
+Two exact FLINT @FLINT transfer computations—one from the parameters and one recovering the hub, bridges, and four-cycles directly from the edge list—agree in every degree and match direct subset counts on four smaller instances of orders $18$–$22$. An independent edge-list audit (`verification/shared/audit_independent.py`) removes the forced hub and uses variable elimination to evaluate $D_t (S, x)$ at three random points modulo each of four primes. All $12$ evaluations agree with the transfer polynomial. The turning-point coefficients at $(1 thin 612, 1 thin 617, 1 thin 620)$ have $828$ decimal digits, with peak-to-valley ratios $d_t (S, 1 thin 612) / d_t (S, 1 thin 617) approx 1.000099$ and $d_t (S, 1 thin 620) / d_t (S, 1 thin 617) approx 1.000033$.
+
+All counterexamples in Theorems A and B also fail to be log-concave (and hence fail to be real-rooted by Newton’s inequalities): every superset of a total dominating set is again a total dominating set, so the nonzero coefficients of $D_t (G,x)$ have contiguous support, and any nonnegative log-concave sequence with contiguous support is unimodal.
 
 = Minimum-degree threshold for a central mode <sec-degree>
+
+Alikhani and Jafari showed that $delta >= 2 log_2 n + 1$ gives unimodality with a mode at $ceil(n/2)$ (@AJ21, Theorem 3.11). Theorem C lowers this sufficient condition to $delta >= log_2 n + log_2 log_2 n + 1$, and its sharpness part shows that the new bound is optimal up to an additive constant for a mode at $ceil(n/2)$. If a later mode is allowed, the threshold for unimodality drops further to $1/2 log_2 n + log_2 log_2 n + O(1)$ (@MacKenzie26b, Theorem 1; see @sec-degree-unimodality).
 
 We now prove Theorem C by adapting the one-vertex repair identity and sparse-neighborhood lower bound of @EP from closed neighborhoods (ordinary domination) to open neighborhoods (total domination). Throughout this section all logarithms are base two.
 
@@ -370,11 +416,23 @@ This lower bound tends to $4$ because $b/L -> 1$. In particular, $R_k > 2 binom(
 $ (k+1)(d_(k+1) - d_k) = R_k - (2k + 1 - n) d_k $
 and noting that $2k + 1 - n in {1, 2}$ gives $d_(k+1) > d_k$, excluding a mode at $ceil(n/2)$. #qed
 
-The sharpness construction rules out a mode at $ceil(n/2)$. Its total domination polynomial may still be unimodal with a later mode.
+== Central mode versus unimodality <sec-degree-unimodality>
 
-= Exclusion of small orders through 12 <sec-small>
+For all sufficiently large $n$, the graphs in the sharpness construction of Theorem C have unimodal total domination polynomials. Every mode lies strictly to the right of $ceil(n/2)$. Indeed, their minimum degree satisfies
+$ floor(L + log_2 L - 3) >= ceil(L/2 + log_2 L + 12), $
+where $L = log_2 n$. The right-hand side suffices for unimodality (@MacKenzie26b, Theorem 1). Theorem C gives a strict increase from $ceil(n/2)$ to the next rank.
+
+To see how the upper bound allows a later mode, choose a total dominating $k$-set uniformly at random. Let $B$ count its vertices whose deletion destroys total domination, and let $b_k = bb(E)_k [B]$. Under the degree bound above, for all sufficiently large $n$ and $ceil(n/2) <= k <= ceil(3n/4)$, we have $bb(E)_k [B^2] <= n/8$. This bound implies $b_(k+1) - b_k < 1$ for consecutive ranks in this range (@MacKenzie26b, Lemma 4.3 and proof of Theorem 4). Counting one-vertex extensions gives
+$ (k+1-b_(k+1)) d_(k+1) = (n-k) d_k. $
+Thus $d_(k+1) - d_k$ has the sign of $b_(k+1) - (2k+1-n)$. This expression strictly decreases with $k$, so a decrease cannot precede an increase. Below this range the coefficients are nondecreasing by inclusion, and above it the repair bound gives a nonincreasing tail.
+
+For both polynomials, connected split and connected bipartite graphs give matching lower bounds up to an additive constant for every sufficiently large order. Both classes also contain explicit counterexamples of minimum degrees $3$, $5$, $10$, and $12$ (@MacKenzie26b, Theorems 2 and 5).
+
+= Exclusion of small orders <sec-small>
 
 We prove Theorem D by counting complements of total dominating sets. A subset $S subset.eq V(G)$ of size $n - r$ is total dominating if and only if its complement $T = V(G) without S$ of size $r$ contains no open neighborhood $N(v)$. Setting $F$ to be the set of *forced vertices* (vertices $u$ such that $N(w) = {u}$ for some leaf $w$), every valid complement must avoid $F$, so $d_t (G, n - r)$ equals the number $c_r$ of $r$-subsets of $U = V(G) without F$ avoiding the family $fam(B)$ of open neighborhoods disjoint from $F$. Each forced vertex accounts for a distinct singleton neighborhood discarded when forming $fam(B)$. Thus $|fam(B)| <= |U|$, and if $G$ has no isolated vertices, every remaining neighborhood has size at least $2$. The complement counts reverse the coefficient sequence, which preserves unimodality.
+
+== Orders at most 12
 
 #proof If $G$ has an isolated vertex, $D_t (G,x) = 0$ is trivially unimodal; assume therefore that $delta(G) >= 1$. Write $c_r (fam(F))$ for the number of $r$-subsets of $U$ avoiding every set in a family $fam(F)$, and abbreviate $c_r = c_r (fam(B))$. Since the avoiding family is downward closed, double-counting inclusions between consecutive ranks gives $(r+1) c_(r+1) <= (|U| - r) c_r$, so $c_(r+1) <= c_r$ for all $r >= floor(abs(U)/2)$. A failure of unimodality requires a strict decrease followed by a later strict increase. Both comparisons must precede the weakly decreasing tail.
 
@@ -384,7 +442,11 @@ Two elementary bounds govern these low-rank differences:
   $ R_(r+1) - R_r = (binom(|U|-s, r+1-s) - B_(r+1)) - (binom(|U|-s, r-s) - B_r) <= binom(|U|-s, r+1-s) - binom(|U|-s, r-s). $
   Thus adjoining $A$ lowers $c_(r+1) - c_r$ by at most $binom(|U|-s, r+1-s) - binom(|U|-s, r-s)$.
 
-Combining these two bounds eliminates every case with $|U| <= 11$ directly (formalized in `SmallOrderReduction.lean` as `totalDomPoly_unimodal_of_order_le_eleven`), proving unimodality for all graphs of order at most $11$.
+Let $q = |U| <= 11$. Once a count reaches or falls below its Kruskal–Katona ceiling, all later counts are nonincreasing, since the ceilings increase with rank. A drop from $c_1$ to $c_2$ gives $c_2 < q <= 11$. For $q <= 9$, a drop from $c_2$ to $c_3$ gives $c_3 < binom(9, 2) = 36$. Both drops therefore rule out a later rise. For $q in {10, 11}$, the incremental bound gives $c_3 - c_2 >= binom(q, 3) - binom(q, 2) - q(q-3) >= 0$. If $q = 10$, then $c_4 < c_3$ implies $c_4 < binom(10, 3) = 120$, below the ceiling $126$.
+
+It remains to consider $q = 11$ and $c_4 < c_3$. Keep only the inclusion-minimal forbidden sets. Let $p$ and $t$ count the pairs and triples among them. The incremental bound gives
+$ 165 < 27p + 7t + (11 - p - t), $
+so either $p >= 6$ or $p = 5$ and $t >= 5$. Each pair excludes nine three-sets, and two distinct pairs exclude at most one in common. Six pairs therefore exclude at least $6 dot 9 - binom(6, 2) = 39$ three-sets. Five pairs and five minimal triples exclude at least $5 dot 9 - binom(5, 2) + 5 = 40$. In either case $c_4 < c_3 <= 165 - 39 = 126$, so $c_5 <= c_4$. Since the nonincreasing tail begins at rank $5$ or earlier, this proves unimodality for $q <= 11$.
 
 At $n = 12$, a counterexample must have $F = emptyset$ and $|U| = 12$. With no isolated vertices and no forced vertices, its minimum degree is at least $2$. The incremental bound gives $c_0 <= c_1 <= c_2 <= c_3$, and the counts are weakly decreasing from $c_6$ onward. We show that $c_5 <= c_4$ implies $c_6 <= c_5$.
 
@@ -399,58 +461,98 @@ For $|fam(D)| <= 7$, this already exceeds $8(12 - |fam(D)|)$ (at $|fam(D)| = 7$,
 
 Eight pairs on twelve vertices cannot be disjoint. Insert two intersecting pairs first, gaining $7$. The other six cannot be pairwise disjoint and avoid the first two, since six disjoint pairs occupy all twelve vertices. Hence a third pair meets one of the first two, or two of the remaining pairs meet each other. Insert the relevant pair or pairs next to gain at least $5$ by the fourth insertion. The resulting bound is $23+7+5=35>32$.
 
-Hence any remaining order-12 counterexample has $j in {0, 1, 2, 3}$ *junction* vertices of degree at least $3$ (so $|fam(B) without fam(D)| <= j$) and $12 - j$ vertices of degree $2$. The subgraph induced by the degree-two vertices splits into cycles of length at least $3$ and paths, including single vertices. Extend each path at both ends along its incident edges in the original graph to reach junctions. If both ends reach the same junction, the path contains at least two degree-two vertices. Orienting each path and relabeling the junctions as $0, dots, j-1$ preserves every rank count $c_r (fam(D))$. There are exactly $9$, $50$, $738$, and $7 thin 355$ valid multisets of path and cycle shapes for $j = 0, 1, 2, 3$, respectively ($8 thin 152$ in total). Packing the rank counts in base $8192$ via precomputed path and cycle tables allows Lean’s kernel to verify $c_3 (fam(D)) <= 127$ or $c_3 (fam(D)) + 8 j <= c_4 (fam(D))$ across all $8 thin 152$ cases (`SmallOrderCertificate/Enum.lean` and `SmallOrderUnimodality.lean`), completing the proof. #qed
+Hence any remaining order-12 counterexample has $j in {0, 1, 2, 3}$ *junction* vertices of degree at least $3$ (so $|fam(B) without fam(D)| <= j$) and $12 - j$ vertices of degree $2$. The subgraph induced by the degree-two vertices splits into cycles of length at least $3$ and paths, including single vertices. Extend each path at both ends along its incident edges in the original graph to reach junctions. If both ends reach the same junction, the path contains at least two degree-two vertices. Orienting each path and relabeling the junctions as $0, dots, j-1$ preserves every rank count $c_r (fam(D))$. There are exactly $9$, $50$, $738$, and $7 thin 355$ valid multisets of path and cycle shapes for $j = 0, 1, 2, 3$, respectively ($8 thin 152$ in total). Packing the rank counts in base $8192$ via precomputed path and cycle tables allows Lean’s kernel to verify $c_3 (fam(D)) <= 127$ or $c_3 (fam(D)) + 8 j <= c_4 (fam(D))$ across all $8 thin 152$ cases (`SmallOrderCertificate/Enum.lean` and `SmallOrderUnimodality.lean`). This completes the proof for orders at most $12$. #qed
 
 As an independent computational cross-check, `verification/small/` also runs an exhaustive `nauty`/`geng` scan through order $11$, including all $1 thin 006 thin 992 thin 696$ isomorphism classes of order $11$ without isolated vertices. A direct order-12 skeleton enumeration checks $43 thin 428 thin 740$ cases. Neither check finds a non-unimodal graph.
 
+== Orders 13 and 14 <sec-small-13>
+
+Extending the complement reduction to orders $13$ and $14$ adds two bounds and an exact branch-and-bound search over edges between junctions (`verification/small/PROOF.md` and `verifier.c`). Write $q = |U|$, $p = |fam(D)|$, and $j$ for the number of junctions; call each retained forbidden set $N(v) subset.eq U$ the *row* of $v$, and call the vertices whose rows are kept *active*. Set $w_s (q, r) = binom(q-s, r+1-s) - binom(q-s, r-s)$ for the incremental loss of one forbidden $s$-set at rank $r$. The prefix $c_0 <= dots.c <= c_3$ is always nondecreasing, and Kruskal–Katona gives a nonincreasing tail starting at $c_6$ for $q = 13$ and at $c_7$ for $q = 14$.
+
+- *Overlapping pairs:* Inserting forbidden pairs sequentially, a new pair's rank-$3$ loss falls short of $w_2 (q, 3)$ by $k$ if it is disjoint from the $k$ earlier pairs and by at least $q - 4$ if it meets one, yielding
+  $ c_4 - c_3 >= binom(q, 4) - binom(q, 3) - w_2 (q, 3) p + sum_(k=0)^(p-1) min(k, q - 4) - (q - 4)(q - p). $
+- *Rank-four budget:* Since $c_5 <= binom(11, 5) = 462$ rules out a rise by Kruskal–Katona, a valley starting at rank $4$ requires $c_4 >= 464$. Each added forbidden set of size $s >= 3$ removing $R_4$ four-sets and $R_5$ five-sets satisfies $R_5 - R_4 <= (q - 10) R_4 + 5$ for $q in {13, 14}$. Summing from current counts $(a, b)$ with $h$ remaining rows gives a pruning budget: a completion with $c_4 >= 464$ and $c_5 < c_4$ requires $b - a < (q - 10)(a - 464) + 5 h$.
+
+At $n = 13$ ($F = emptyset$, $q = 13$), the overlap bound is at least $7$ for $p <= 10$, but it equals $-19$ at $p = 11$. A better insertion order recovers this deficit. If a new pair meets one of the $k$ earlier pairs, its correction is at least $q - 4 = 9$ rather than $min(k, 9)$, so the bound improves by $9 - k$. If a component of the pair graph has at least four edges, insert four edges of a connected subgraph first, one edge at a time, to gain $8 + 7 + 6 = 21$. Otherwise every component has at most three edges. Eleven edges in components with at most two edges need at least $17$ vertices, and one three-edge component with eight disjoint edges needs at least $19$. Hence some component has three edges and another has at least two. Inserting the three connected edges and then two adjacent edges of the other component gains $8 + 7 + 5 = 20$. Either way $c_4 - c_3 >= -19 + 20 = 1$. A drop at rank $3$ therefore needs $p >= 12$, so $j <= 1$. The $10$ shapes with $j = 0$ and the $76$ shapes with $j = 1$ all satisfy $c_4 (fam(D)) - c_3 (fam(D)) >= 9 j$ (verified independently in Lean's kernel in `SmallOrderRankThree.lean`), and each larger forbidden set lowers this difference by at most $w_3 (13, 3) = 9$. At rank $4$, row-cap and score bounds (`PROOF.md`, *Order 13, from rank four to rank five*) eliminate $p >= 4$ and $p <= 2$, leaving only $p = 3$, $j in {9, 10}$, which the junction-edge search eliminates in $2 thin 690$ nodes; thus any drop from rank $4$ to rank $5$ forces $c_5 <= 462$ and a nonincreasing tail. For forced vertices at order $13$, $|F| >= 2$ gives $q <= 11$, covered by the order-12 proof, while $|F| = 1$ ($q = 12$) reduces to the $8 thin 152$ ordinary order-12 shapes and $65 thin 042$ marked checks with one extra pair.
+
+At $n = 14$ ($F = emptyset$, $q = 14$), the overlap bound plus $13$ cycle multisets rule out rank $3$; at rank $4$, the edge search ($54 thin 147$ nodes from $1 thin 925$ starting shapes) yields $1 thin 733$ completions with $c_5 > 462$, all confirmed to satisfy $c_5 >= c_6 >= c_7$ by direct counting.
+
+A valley $c_5 > c_6 < c_7$ requires $c_6 > binom(13, 6) = 1 thin 716$ by Kruskal–Katona. Hence $c_5 >= 1 thin 718$, so the forbidden sets exclude at most $binom(14, 5) - 1 thin 718 = 284$ five-sets. Two distinct forbidden pairs would exclude at least $2 dot 220 - 55 = 385$.
+
+Discard redundant forbidden sets and let $t$ count the remaining triples. Suppose there is exactly one forbidden pair. The drop $c_5 > c_6$ requires $275 + 110t + 35(13-t) > 1 thin 001$ by the incremental bound, so $t >= 4$. Each triple excludes at least $binom(11, 2) - 10 = 45$ five-sets that avoid the pair. Two triples share at most ten five-sets. The pair and any two triples therefore exclude at least $220 + 2 dot 45 - 10 = 300$, again too many.
+
+With no forbidden pair, the drop requires $110t + 35(14-t) > 1 thin 001$, so there are at least seven forbidden triples. For each new triple, every newly excluded six-set contains three newly excluded five-sets that contain the triple. Each such five-set has at most nine extensions, so $3 R_6 <= 9 R_5$. Thus the triples reduce $c_6 - c_5$ by at most $2 dot 284$ in total. At most seven other forbidden sets remain, each with loss at most $35$. The combined loss is at most $813 < 1 thin 001 = binom(14, 6) - binom(14, 5)$, a contradiction.
+
+At $n = 14$ with forced vertices, $|F| >= 3$ gives $q <= 11$. An isolated edge component multiplies the polynomial by $x^2$ and can be removed, so every forced vertex has degree at least two. Every neighbor of a forced vertex has a discarded row and is a junction. If $|F| = 2$, then $q = 12$ and the order-12 bounds cover $p <= 8$. If the two forced vertices are adjacent, their rows are also discarded and the ordinary shape check applies. Otherwise each contributes a pair or a larger row. The order-13 forced checks cover the cases in which at most one of them adds a new pair. If both add new pairs and $p >= 9$, at least seven active vertices have degree two, so $j <= 5$, and all $1 thin 253 thin 877$ double-marked cases pass.
+
+If $F = {f}$, then $q = 13$ and $|fam(B)| <= 14 - deg(f) <= 12$. At rank $3$, the order-13 argument covers $p <= 11$. If $p = 12$, every row is a pair and $deg(f) = 2$, so the two neighbors of $f$ are junctions that form a marked pair; all $278$ such marks on $1 thin 258$ shapes give $c_4 >= c_3$. At rank $4$, there are at most $12 - p$ larger rows. The order-13 arguments cover $p >= 4$ and $p <= 1$. For $p = 2$, the pair gap $c_5 (fam(D)) - c_4 (fam(D))$ is $360$ for disjoint pairs and $387$ for intersecting pairs, and ten larger rows lower it by at most $10 dot 33$ and $10 dot 35$, respectively, so it stays positive. For $p = 3$, the pair gap is $266$ for disjoint pairs and at least $292$ otherwise. A triple lowers it by at most $32$, and a larger row by at most $8$. Since $8 dot 32 < 266$, $9 dot 32 < 292$, and $8 dot 32 + 8 < 266$, the only candidate has three disjoint pairs and nine forbidden triples. Then $|fam(B)| = 12$, so $deg(f) = 2$ and $N(f) = {ell, a}$ for a leaf $ell$. The other two pairs are the neighborhoods of two vertices $u, v$ of degree two, and the nine remaining active vertices have degree three.
+
+Let $S$ be the six pair endpoints. A triple $T$ with $k = |T inter S|$ that contains no pair has $10 - k$ permissible one-vertex extensions, and $3 - k$ of their two-vertex extensions contain a pair. Its loss is therefore at most $binom(10-k, 2) - (3-k) - (10-k)$ if all these one-vertex extensions are valid, and at most $binom(9-k, 2) - (9-k)$ otherwise. For $k = 0, 1, 2, 3$ the larger bound is $32$, $25$, $19$, and $14$, respectively, which is at most $32 - 6k$. A triple that contains a pair has no effect, so every triple loses at most $32 - 6k$. If $u$ and $v$ are adjacent, their other neighbors $x != y$ have degree three and lie in $S$, and the rows of $x$ and $y$ contain $u$ and $v$. If $u$ and $v$ are nonadjacent, their four neighbors are distinct, have degree three, and lie in $S$. In both cases each of these neighbors of $u$ or $v$ has exactly one neighbor in ${u, v}$, none in ${f, ell}$, and at most one equal to $a$, so it lies in the row of some vertex of degree three. The nine triples therefore meet $S$ at least four times in total, and their combined loss is at most $9 dot 32 - 4 dot 6 = 264 < 266$. Hence $c_5 >= c_4$, and the order-13 tail argument applies.
+
+The unforced C runs finish in $0.05$ s at order $13$ and $5$ s at order $14$, pass under AddressSanitizer and UndefinedBehaviorSanitizer, agree with direct subset counts on all graphs of order at most $8$, and match an independent Python shape count. This completes the proof of Theorem D. #qed
+
+#pagebreak(weak: true)
 = Formal verification in Lean 4 <sec-lean>
 
-Lean 4.19.0 @Lean with Mathlib revision `c44e0c8` verifies Theorems A through D and the bounded-degree construction of Section 8. The axiom audit of the exported theorems reports only `propext`, `Classical.choice`, and `Quot.sound`. The non-unimodality proof for $G(18000, 210, 359)$ also builds in standalone Lean. @tab-lean gives the main Lean theorem for each result; `mathlib/README.md` in the companion repository lists the supporting lemmas and build commands.
+Lean 4.19.0 @Lean with Mathlib revision `c44e0c8` verifies Theorems A, B(i)–(ii), C, D through order $12$, and the bounded-degree construction of @sec-concluding, using only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The non-unimodality proof for $G(18000, 210, 359)$ also builds in standalone Lean. @tab-lean summarizes the coverage, including the parts verified by exact computation outside Lean; `mathlib/README.md` lists all build commands.
 
 #figure(
-  placement: auto,
   {
     set text(size: 9.2pt)
     set par(justify: false)
     show raw: set text(size: 7.6pt)
     table(
-      columns: (0.5fr, 1.45fr, 1.65fr, 1.9fr),
+      columns: (0.62fr, 1.45fr, 1.65fr, 1.9fr),
       align: left,
       inset: (x: 5pt, y: 3pt),
       stroke: (x, y) => (bottom: if y == 0 { 0.7pt } else { 0.35pt + luma(205) }),
-      table.header([*Result*], [*Lean module*], [*Main theorem*], [*What Lean verifies*]),
+      table.header([*Result*], [*Lean module*], [*Main theorem*], [*Verification scope*]),
       [A], [`AnalyticCounterexample`], [`analytic_counterexample`],
       [Integer bounds for the $2^(-68)$ valley margin at the stated indices.],
       [B(i)], [`RingCounterexampleG1`, `RingCounterexampleG2`], [`ringG1_certificate`, `ringG2_certificate`],
-      [Exact coefficients and strict bimodality for $G_1$ and $G_2$, with $21 thin 631$ and $24 thin 332$ adjacent comparisons.],
+      [Exact coefficients and strict bimodality for $G_1$ and $G_2$ ($21 thin 631$ and $24 thin 332$ adjacent comparisons).],
       [B(ii)], [`LayeredCounterexamples`], [`layered_counterexample`],
-      [Graph structure, edge counts, the cyclic $32 times 32$ transfer formula, and the nine coefficients that certify the three valleys.],
+      [Graph structure, edge counts, cyclic $32 times 32$ transfer formula, and the nine valley coefficients.],
+      [B(iii)], [None], [None],
+      [Not in Lean. Verified by two exact FLINT transfer counts and a modular edge-list audit.],
       [C], [`CentralMode`, `CentralModeSharpness`], [`central_mode_of_min_degree`, `least_degree_for_central_mode`],
-      [The degree bound and sharpness for all large orders, even and odd.],
-      [D], [`SmallOrderUnimodality`], [`unimodal_up_to_order_twelve`],
-      [Unimodality through order $12$, including a check of all $8 thin 152$ multisets of path and cycle shapes at order $12$.],
+      [Degree bound and sharpness for all large orders, even and odd.],
+      [D ($n <= 12$)], [`SmallOrderUnimodality`], [`unimodal_up_to_order_twelve`],
+      [Unimodality through order $12$, including kernel check of all $8 thin 152$ order-12 shape multisets.],
+      [D ($n = 13, 14$)], [`SmallOrderRankThree`], [`rankThree0`, `rankThree1`],
+      [Kernel evaluation of the $86$ order-13 rank-three shape checks; remaining cases use `verifier.c`.],
       [@sec-concluding], [`ManyPeaks`], [`exists_many_deep_valleys`],
-      [$k - 1$ valleys of relative depth $rho$ for every $k >= 2$ and $rho >= 1$, at maximum degree $10 thin 887$.],
+      [$k - 1$ valleys of relative depth at least $rho$ for $k >= 2$ and $rho >= 1$, with maximum degree at most $10 thin 887$.],
     )
   },
-  caption: [Lean verification. Theorem names are in namespace `TotalDomination`; the ring, layered, and many-valley theorems are in its sub-namespaces `RingTransfer`, `LayeredCertificate`, and `ManyPeaks`.],
+  caption: [Lean verification map. Theorem names are in namespace `TotalDomination`; the ring, layered, order-13, and many-valley theorems live in sub-namespaces `RingTransfer`, `LayeredCertificate`, `OrderThirteen`, and `ManyPeaks`.],
 ) <tab-lean>
 
-For the finite certificates in Theorem B, set $B=2^(n+1)$. Every coefficient is smaller than $B$, so evaluating at $B$ encodes the coefficients as base-$B$ digits without carries. Lean proves that the packed transfer computation gives this evaluation (computing the transfer trace first at a smaller base, then widening digits via divide-and-conquer before multiplying by the free-vertex or bridge-guard factor). The final equality or guarded-difference Boolean check is submitted directly to Lean’s kernel via reflexivity (`RingKernel.lean` and `LayeredCertificate/Kernel.lean`), avoiding slow elaborator unification while keeping the kernel as the sole trusted checker.
+For the large finite certificates in Theorem B(i)–(ii), Lean encodes the coefficients of $D_t (G, x)$ as base-$2^(n+1)$ digits without carries, proves that a divide-and-conquer base-widening evaluator computes this packed integer, and submits the final Boolean equality or guarded-difference check directly to Lean’s kernel via reflexivity (`RingKernel.lean`, `LayeredCertificate/Kernel.lean`).
 
+#pagebreak(weak: true)
 = Concluding remarks and open questions <sec-concluding>
 
-*Bounded degree and arbitrarily many valleys via prisms.* For bipartite $H$, Latheeshkumar (@Latheesh17, Theorem 5.2.1) proved $D_t (K_2 square H, x) = D(H, x)^2$, where $D(H,x)$ is the ordinary domination polynomial. Chalmers (@Chalmers26, Proposition 3.2) constructs connected bipartite graphs $H_T$ of maximum degree at most $10 thin 884$ with two well-separated, equal-mass phases and negligible error. Their prisms give bounded-degree counterexamples to Alikhani–Jafari. Chaining $r$ copies of $H_T$ at their protected roots and taking a single prism gives a connected bipartite graph of maximum degree at most $10 thin 887$ with total domination polynomial $D(H_T, x)^(2r)$. Chebyshev concentration gives $2r$ strict valleys for large $T$. For each integer $k >= 2$ and real $rho >= 1$, Lean verifies in `ManyPeaks.lean` that the construction gives $k - 1$ valleys between $k$ ordered coefficients. Each valley coefficient is less than $1/rho$ times both surrounding coefficients. The proof gives no explicit bound on graph order.
+*Bounded degree and arbitrarily many valleys via prisms.* For bipartite $H$, Latheeshkumar (@Latheesh17, Theorem 5.2.1) proved $D_t (K_2 square H, x) = D(H, x)^2$, where $D(H,x)$ is the ordinary domination polynomial. Chalmers (@Chalmers26, Proposition 3.2) constructs connected bipartite graphs $H_T$ of maximum degree at most $10 thin 884$ with two well-separated, equal-mass phases and negligible error. Chaining $r$ copies of $H_T$ at their protected roots and taking a single prism gives a connected bipartite graph of maximum degree at most $10 thin 887$ with total domination polynomial $D(H_T, x)^(2r)$.
 
-*Minimum counterexample order.* The $6 thin 580$-vertex graph in Theorem B(ii) and the exclusion through order $12$ in Theorem D put the minimum counterexample order in $[13, 6 thin 580]$. Finding this minimum remains open.
+For fixed $r$, the binomial expansion of the two main phases gives $2r+1$ terms with equally spaced means. Each term retains a positive share of the total mass as $T$ grows. Its variance is negligible compared with the squared spacing. Take intervals of width one third of the spacing around the means and around the midpoints between them. By Chebyshev’s inequality, each interval around a mean captures almost all the mass of its term. The intervening intervals carry a vanishing share. Comparing the average coefficients in these intervals gives at least $2r$ strict valleys for large $T$.
 
-*Trees.* Are total domination polynomials of trees always unimodal, or even log-concave? Sharp coefficient bounds for trees were established by Hu, Shan, Wang, Wang, and Wei @HSWW16 and special tree families were studied in @Latheesh17, yet unimodality and log-concavity of $D_t (T, x)$ for general trees remain open. (For independence polynomials of trees, log-concavity fails starting at order $26$ @KL; for ordinary domination polynomials of trees, log-concavity fails as shown in @BS24 and @DHP26.) All of our explicit counterexamples contain cycles.
+For every integer $k >= 2$ and real $rho >= 1$, some graph in this family has $k$ coefficients in increasing order of index with a valley of relative depth at least $rho$ between each consecutive pair. For each such pair $a_i, a_ell$, some $j$ with $i < j < ell$ satisfies $rho a_j < min(a_i, a_ell)$. Lean verifies this statement in `ManyPeaks.lean`. The proof gives no explicit bound on graph order.
 
-*Prescribed coefficient orderings.* While the prism construction above yields arbitrarily many valleys, it remains open whether total domination polynomials can realize arbitrary relative orderings of selected coefficients in the spirit of Alavi, Malde, Schwenk, and Erdős for independence sequences @AMSE.
+Schubr @Schubr26 gives explicit graphs with many peaks by a different route: connected bipartite graphs of minimum degree $2$ on $O(p^5)$ vertices with $D_t = D_c$, where $D_c$ is the connected domination polynomial, and at least $p + 1$ peak regions. Section 4 of @Schubr26 also observes that the certificate and proof of @EP transfer to total domination, giving a $317 thin 440$-vertex bipartite counterexample and, for $K$ peaks, connected bipartite graphs of order $O(K^2 log^2 K)$ and maximum degree $O(log K)$. The prism family above instead keeps the maximum degree at most $10 thin 887$ for every number of valleys and every prescribed relative depth $rho$. For ordinary domination, @BoundedDeg26 studies how many peaks a bounded-degree domination polynomial can have.
 
-*Code and data availability.* The standalone Lean 4 proof (`lean/`), the formalization of Theorems A–D in Lean 4.19.0 with Mathlib revision `c44e0c8` (`mathlib/`), and all independent Python, FLINT, NTT, CRT, and `nauty` verification scripts and exact certificates (`verification/`) are included in the companion release repository at #link("https://github.com/xyzzyy/total-domination-unimodality")[`https://github.com/xyzzyy/total-domination-unimodality`]. The build for `ManyPeaks.lean` requires Chalmers’s archived Lean library @ChalmersLean. Theorems A–D build independently of this archive.
+The prism identity also gives examples near the minimum-degree threshold for unimodality. For every sufficiently large even $n$, there is a connected bipartite prism of order $n$ and minimum degree $1/2 log_2 n + log_2 log_2 n + O(1)$ whose total domination polynomial has two separated strict valleys (@MacKenzie26b, Theorem 8).
 
-*Use of AI tools.* Large language model assistants were used during this work to explore candidate graph constructions, write verification scripts, assist with the Lean 4 formalization, and edit the exposition. Lean 4 formally verifies Theorems A–D using only its standard axioms, and independent exact-arithmetic scripts cross-check the finite computations; the author takes full responsibility for the contents of this paper.
+*Minimum counterexample order.* Theorem B(iii) ($n = 2 thin 966$) and Theorem D ($n <= 14$) place the minimum counterexample order in $[15, 2 thin 966]$—and in $[15, 6 thin 580]$ for bipartite graphs. Finding either minimum remains open.
 
+*Trees.* Is the total domination polynomial of every tree unimodal? All counterexamples in this paper contain cycles. Hu, Shan, Wang, Wang, and Wei @HSWW16 proved sharp coefficient bounds for trees, and Latheeshkumar @Latheesh17 studied several families of trees.
+
+*Prescribed coefficient orderings.* While the prism construction yields arbitrarily many valleys, it remains open whether total domination polynomials can realize arbitrary relative orderings of selected coefficients in the spirit of Alavi, Malde, Schwenk, and Erdős @AMSE.
+
+*Code and data availability.* The standalone Lean 4 proof (`lean/`), the Lean 4.19.0 / Mathlib `c44e0c8` development (`mathlib/`), and all independent Python, FLINT, NTT, CRT, C, and `nauty` verification programs and certificates (`verification/`) are available at #link("https://github.com/xyzzyy/total-domination-unimodality")[`https://github.com/xyzzyy/total-domination-unimodality`]. Building `ManyPeaks.lean` requires Chalmers’s archived Lean library @ChalmersLean; all other modules build independently.
+
+*Use of AI tools.* Large language model assistants were used to explore candidate graph constructions, write verification scripts, assist with Lean formalization, and edit the exposition. Lean 4 and independent exact-arithmetic programs verify the results as summarized in @tab-lean; the author takes full responsibility for this paper.
+
+#pagebreak(weak: true)
 #show bibliography: set text(size: 9.2pt)
 #bibliography("refs.bib", style: "ieee")

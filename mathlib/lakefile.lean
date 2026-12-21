@@ -34,6 +34,10 @@ lean_lib GraphFactorizations
 @[default_target]
 lean_lib Prism
 
+-- Order 13, rank three: kernel evaluation of the 86 shape checks
+@[default_target]
+lean_lib SmallOrderRankThree
+
 -- Theorem D (order-12 certificate track; run `lake build SmallOrderUnimodality`)
 lean_lib SmallOrderPieces
 lean_lib SmallOrderCounts

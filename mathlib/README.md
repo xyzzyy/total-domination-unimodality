@@ -3,6 +3,9 @@
 This project proves that a connected bipartite graph with no isolated vertices
 can have a non-unimodal total domination polynomial. This refutes
 [Conjecture 2.9 of Alikhani and Jafari](https://arxiv.org/pdf/1605.02222#page=5).
+It also formalizes the degree threshold for a central mode, unimodality through
+order 12, explicit counterexamples of orders 6,580 to 25,423, and the
+many-valley construction.
 
 ## Build
 
@@ -117,6 +120,16 @@ namespace is given.
   (`coefficients_eq_certificate`, `has_strict_valley`, `graph_not_unimodal`,
   `layered_counterexample`).
 
+- Theorem B(iii) (shared-gate counterexample, order 2,966). Not formalized.
+  `../verification/shared/` checks it with two exact transfer-matrix counts
+  and an independent modular audit of the edge list.
+- Orders 13 and 14. `SmallOrderRankThree.lean` evaluates in the kernel the
+  rank-three check `c₃(D) + 9j ≤ c₄(D)` for all 10 shape multisets with
+  `j = 0` and all 76 with `j = 1` at order 13 (`rankThree0`, `rankThree1`).
+  It does not prove that the packed shape counts equal the independent-set
+  counts, and the rest of the order-13 and order-14 argument is in
+  `../verification/small/PROOF.md` and the C verifier there.
+
 - Many deep valleys. `ManyPeaks.exists_many_deep_valleys` gives connected bipartite
   graphs of maximum degree at most 10,887 with any prescribed number of
   high coefficients separated by valleys of any prescribed relative depth.
@@ -126,7 +139,8 @@ namespace is given.
   bounded-degree non-unimodality corollary.
 
 Run `lake build` in this directory to compile the fast default Lake targets
-(Theorems A, C, the order-11 reduction, and transfer-matrix framework). The
+(Theorems A and C, the order-11 reduction, the order-13 rank-three check,
+and the transfer-matrix framework). The
 heavy certificate tracks are registered as non-default Lake targets so `lake
 build` stays fast:
 
@@ -136,6 +150,7 @@ lake build RingCounterexampleG1          # Theorem B(i), n = 22,601
 lake build RingCounterexampleG2          # Theorem B(i), n = 25,423
 lake build LayeredCounterexamples   # Theorem B(ii), n = 6,580 / 6,685 / 6,790
 lake build Prism              # Latheeshkumar’s prism identity (also a default target)
+lake build SmallOrderRankThree   # order-13 rank-three shapes (also a default target)
 ```
 
 ## Certificate details
@@ -166,6 +181,7 @@ Build times with Lean v4.19.0 on Apple Silicon, cached Mathlib:
 | `LayeredCertificate.Witness6580` | ~750 s |
 | `LayeredCertificate.Witness6685`, `Witness6790` | ~620 s each |
 | `SmallOrderCertificate.Enum`, then `SmallOrderUnimodality` | ~80 s, ~25 s |
+| `SmallOrderRankThree` | ~5 s |
 
 The ring and layered data files are generated from the JSON certificates in
 `../verification/`. Lean rechecks the generated data against the graph

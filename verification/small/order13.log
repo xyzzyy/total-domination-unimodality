@@ -1,0 +1,8 @@
+q=13 j=0 shapes=10 early=10 marked=0 label_shapes=0 eligible=0 pair=0 sorted=0 budget=0 roots=0 nodes=0 cuts=0 leaves=0 high_drops=0 exact=0
+q=13 j=1 shapes=76 early=76 marked=0 label_shapes=0 eligible=0 pair=0 sorted=0 budget=0 roots=0 nodes=0 cuts=0 leaves=0 high_drops=0 exact=0
+q=13 j=9 shapes=114958 early=0 marked=0 label_shapes=261 eligible=23364 pair=4788 sorted=5 budget=5 roots=4 nodes=7 cuts=6 leaves=0 high_drops=0 exact=0 p3=4788
+q=13 j=10 shapes=18746 early=0 marked=0 label_shapes=36 eligible=16711 pair=15781 sorted=30 budget=30 roots=29 nodes=2683 cuts=3609 leaves=0 high_drops=0 exact=0 p3=15781
+Completed mode 13 with audit
+real 0.05
+user 0.03
+sys 0.00

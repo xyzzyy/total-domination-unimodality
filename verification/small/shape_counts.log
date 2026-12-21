@@ -1,0 +1,9 @@
+Order 12: [9, 50, 738, 7355, 39688, 110062, 158108, 119393, 47820, 10102, 1090, 55, 1], total 494471
+Order 13: [10, 76, 1258, 15652, 106073, 375925, 701578, 702599, 383611, 114958, 18746, 1606, 66, 1], total 2422159
+Order 14: [13, 102, 2145, 32391, 273317, 1220116, 2906798, 3773992, 2724786, 1109296, 255621, 32957, 2289, 78, 1], total 12333902
+Shape counts agree with order12_forced.log
+Shape counts agree with order13.log
+Shape counts agree with order14.log
+Shape counts agree with order14_edges.log
+Shape counts agree with order14_two_forced.log
+Shape counts agree with order14_one_forced.log

@@ -1,0 +1,34 @@
+graph: {'n': 2966, 'm': 5629, 'connected': True, 'bipartite': False, 'isolated': 0, 'min_deg': 1, 'max_deg': 301}
+self-test passed on 300 random graphs
+p=2147483629 x=1803428706: elimination=339017003 claimed=339017003 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=2147483629 x=1861159566: elimination=1648484438 claimed=1648484438 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=2147483629 x=1535899286: elimination=371171488 claimed=371171488 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=2147483587 x=407056231: elimination=600966296 claimed=600966296 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=2147483587 x=1378727885: elimination=1980250844 claimed=1980250844 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=2147483587 x=922024649: elimination=1074332261 claimed=1074332261 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=1000000007 x=898134901: elimination=484260444 claimed=484260444 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=1000000007 x=346920561: elimination=889730701 claimed=889730701 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=1000000007 x=961095261: elimination=370937062 claimed=370937062 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=998244353 x=402772595: elimination=538019268 claimed=538019268 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=998244353 x=871927044: elimination=33998961 claimed=33998961 OK  (max factor scope 15, forced=[0], clauses=2664)
+p=998244353 x=665128697: elimination=538240921 claimed=538240921 OK  (max factor scope 15, forced=[0], clauses=2664)
+turning points (type, first, last): [('peak', 1612, 1612), ('valley', 1617, 1617), ('peak', 1620, 1620)]
+strict valley at 1617 between peaks 1612 and 1620: ratios 1.000099497227777468 and 1.000033043576002756
+1608 0.999675685884929
+1609 0.999905851889867
+1610 1.000035048134421
+1611 1.000091385520112
+1612 1.000099497227777
+1613 1.000080227990620
+1614 1.000050366672990
+1615 1.000022425692389
+1616 1.000004470281426
+1617 1.000000000000000
+1618 1.000007884283404
+1619 1.000022353157470
+1620 1.000033043576003
+1621 1.000025101147773
+1622 0.999979336329669
+1623 0.999872433478917
+1624 0.999677210490130
+audit passed
